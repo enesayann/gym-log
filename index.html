@@ -399,7 +399,7 @@
       -webkit-backdrop-filter: blur(14px);
       border-top: 1px solid var(--border);
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       z-index: 40;
     }
 
@@ -785,6 +785,93 @@
       cursor: pointer;
       text-decoration: underline;
     }
+
+    /* Body Measurements & Body Fat Tab */
+    .body-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .body-kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 13px;
+    }
+    .body-kpi span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+    .body-kpi strong {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+    .body-kpi small {
+      display: block;
+      margin-top: 3px;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+    .body-kpi small.good { color: var(--ok); }
+    .body-kpi small.up { color: var(--accent); }
+
+    .body-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .body-field label {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .body-field input, .body-field select {
+      height: 44px;
+      padding: 8px 10px;
+    }
+    .bf-preview {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--accent-soft);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+    }
+    .bf-preview strong {
+      font-size: 1.02rem;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+    .body-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 5px;
+    }
+    .body-tag {
+      font-size: 0.72rem;
+      color: #cbd5e1;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px 7px;
+      font-variant-numeric: tabular-nums;
+    }
   </style>
 </head>
 <body>
@@ -825,7 +912,95 @@
       <div id="historyContainer"></div>
     </main>
 
-    <!-- TAB 3: MANAGE -->
+    <!-- TAB 3: BODY MEASUREMENTS -->
+    <main id="view-body" class="hidden">
+      <div class="body-kpi-grid" id="bodyKpiGrid"></div>
+
+      <div class="section-card">
+        <div class="section-title">
+          <span>Gelişim Grafiği</span>
+          <select id="bodyMetricSelect" style="width:auto;height:34px;padding:4px 10px;font-size:0.8rem;">
+            <option value="weight">Kilo (kg)</option>
+            <option value="bodyFat">Yağ Oranı (%)</option>
+            <option value="waist">Bel (cm)</option>
+            <option value="arm">Kol / Biceps (cm)</option>
+            <option value="chest">Göğüs (cm)</option>
+            <option value="shoulder">Omuz (cm)</option>
+            <option value="thigh">Bacak (cm)</option>
+          </select>
+        </div>
+        <div id="bodyChartBox"></div>
+      </div>
+
+      <div class="section-card">
+        <h2 class="section-title">Yeni Ölçüm Ekle</h2>
+        <div class="body-grid-2">
+          <div class="body-field">
+            <label for="bHeight">Boy (cm — 1 kez gir)</label>
+            <input id="bHeight" type="number" inputmode="decimal" step="0.5" placeholder="180" />
+          </div>
+          <div class="body-field">
+            <label for="bSex">Cinsiyet (Yağ formülü)</label>
+            <select id="bSex">
+              <option value="male">Erkek</option>
+              <option value="female">Kadın</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="body-grid-2">
+          <div class="body-field">
+            <label for="bWeight">Kilo (kg)</label>
+            <input id="bWeight" type="number" inputmode="decimal" step="0.1" placeholder="78.5" />
+          </div>
+          <div class="body-field">
+            <label for="bWaist">Bel (cm — göbek hizası)</label>
+            <input id="bWaist" type="number" inputmode="decimal" step="0.5" placeholder="82" />
+          </div>
+          <div class="body-field">
+            <label for="bNeck">Boyun (cm)</label>
+            <input id="bNeck" type="number" inputmode="decimal" step="0.5" placeholder="38" />
+          </div>
+          <div class="body-field hidden" id="bHipWrap">
+            <label for="bHip">Kalça (cm)</label>
+            <input id="bHip" type="number" inputmode="decimal" step="0.5" placeholder="95" />
+          </div>
+          <div class="body-field">
+            <label for="bArm">Kol / Biceps (cm)</label>
+            <input id="bArm" type="number" inputmode="decimal" step="0.5" placeholder="38" />
+          </div>
+          <div class="body-field">
+            <label for="bChest">Göğüs (cm)</label>
+            <input id="bChest" type="number" inputmode="decimal" step="0.5" placeholder="104" />
+          </div>
+          <div class="body-field">
+            <label for="bShoulder">Omuz (cm)</label>
+            <input id="bShoulder" type="number" inputmode="decimal" step="0.5" placeholder="122" />
+          </div>
+          <div class="body-field">
+            <label for="bThigh">Bacak (cm)</label>
+            <input id="bThigh" type="number" inputmode="decimal" step="0.5" placeholder="58" />
+          </div>
+        </div>
+
+        <div class="bf-preview" id="bfLivePreview">
+          <span>Tahmini Yağ Oranı (US Navy)</span>
+          <strong>Boy + Bel + Boyun gir</strong>
+        </div>
+
+        <button type="button" class="btn btn-primary btn-full" id="btnSaveBody">Ölçümü Kaydet</button>
+      </div>
+
+      <div class="section-card">
+        <div class="section-title">
+          <span>Ölçüm Geçmişi</span>
+          <button type="button" class="rest-btn" id="btnExportBodyCsv">CSV</button>
+        </div>
+        <div id="bodyHistoryList"></div>
+      </div>
+    </main>
+
+    <!-- TAB 4: MANAGE -->
     <main id="view-manage" class="hidden">
       <div class="section-card">
         <h2 class="section-title">Yeni Hareket Ekle</h2>
@@ -950,6 +1125,13 @@
         <path d="M12 7v5l3 2"/>
       </svg>
       <span>Geçmiş</span>
+    </button>
+    <button class="nav-btn" data-nav="body">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="5" r="2.5"/>
+        <path d="M7 10h10l-1 5-2 7h-4l-2-7-1-5z"/>
+      </svg>
+      <span>Vücut</span>
     </button>
     <button class="nav-btn" data-nav="manage">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1170,6 +1352,8 @@
             logs: [],
             sessions: [],
             activeSession: null,
+            bodyProfile: { height: null, sex: "male" },
+            bodyLogs: [],
             lastGroup: "Omuz"
           };
         }
@@ -1180,6 +1364,10 @@
           logs: Array.isArray(parsed.logs) ? parsed.logs : [],
           sessions: Array.isArray(parsed.sessions) ? parsed.sessions : [],
           activeSession: parsed.activeSession && parsed.activeSession.id ? parsed.activeSession : null,
+          bodyProfile: parsed.bodyProfile && typeof parsed.bodyProfile === "object"
+            ? { height: Number(parsed.bodyProfile.height) > 0 ? Number(parsed.bodyProfile.height) : null, sex: parsed.bodyProfile.sex === "female" ? "female" : "male" }
+            : { height: null, sex: "male" },
+          bodyLogs: Array.isArray(parsed.bodyLogs) ? parsed.bodyLogs : [],
           lastGroup: parsed.lastGroup || "Omuz"
         };
       } catch {
@@ -1189,6 +1377,8 @@
           logs: [],
           sessions: [],
           activeSession: null,
+          bodyProfile: { height: null, sex: "male" },
+          bodyLogs: [],
           lastGroup: "Omuz"
         };
       }
@@ -1647,10 +1837,150 @@
       }).join("");
     }
 
+    function calcNavyBodyFat({ sex, height, waist, neck, hip }) {
+      if (!(height > 100) || !(waist > 30) || !(neck > 20)) return null;
+      if (sex === "female") {
+        if (!(hip > 40) || waist + hip - neck <= 0) return null;
+        const bf = 495 / (1.29579 - 0.35004 * Math.log10(waist + hip - neck) + 0.22100 * Math.log10(height)) - 450;
+        return Number.isFinite(bf) && bf > 2 && bf < 65 ? Math.round(bf * 10) / 10 : null;
+      }
+      if (waist - neck <= 0) return null;
+      const bf = 495 / (1.0324 - 0.19077 * Math.log10(waist - neck) + 0.15456 * Math.log10(height)) - 450;
+      return Number.isFinite(bf) && bf > 2 && bf < 60 ? Math.round(bf * 10) / 10 : null;
+    }
+
+    function updateBodyFatLivePreview() {
+      const sex = document.getElementById("bSex").value;
+      document.getElementById("bHipWrap").classList.toggle("hidden", sex !== "female");
+      const height = Number(document.getElementById("bHeight").value);
+      const waist = Number(document.getElementById("bWaist").value);
+      const neck = Number(document.getElementById("bNeck").value);
+      const hip = Number(document.getElementById("bHip").value);
+      const weight = Number(document.getElementById("bWeight").value);
+      const bf = calcNavyBodyFat({ sex, height, waist, neck, hip });
+      const box = document.getElementById("bfLivePreview");
+      if (bf !== null) {
+        const lbmText = weight > 0 ? ` • Yağsız: ${(weight * (1 - bf / 100)).toFixed(1)} kg` : "";
+        box.innerHTML = `<span>Tahmini Yağ Oranı${lbmText}</span><strong>%${bf.toFixed(1)}</strong>`;
+      } else {
+        box.innerHTML = `<span>Tahmini Yağ Oranı (US Navy)</span><strong style="color:var(--muted);font-size:0.82rem;">${sex === "female" ? "Boy + Bel + Boyun + Kalça gir" : "Boy + Bel + Boyun gir"}</strong>`;
+      }
+    }
+
+    function renderBodyChart() {
+      const metric = document.getElementById("bodyMetricSelect").value;
+      const box = document.getElementById("bodyChartBox");
+      const pts = state.bodyLogs.filter(b => b[metric] !== null && b[metric] !== undefined && Number(b[metric]) > 0);
+      if (pts.length < 2) {
+        box.innerHTML = `<div style="font-size:0.8rem;color:var(--muted);padding:6px 0;">Bu ölçüde grafik için en az 2 kayıt gerekir.</div>`;
+        return;
+      }
+      const unit = metric === "weight" ? " kg" : metric === "bodyFat" ? "%" : " cm";
+      const vals = pts.map(p => Number(p[metric]));
+      const minV = Math.min(...vals);
+      const maxV = Math.max(...vals);
+      const span = Math.max(maxV - minV, 0.5);
+      const W = 460, H = 96, pad = 16;
+      const xFor = i => pad + (i / (pts.length - 1)) * (W - pad * 2);
+      const yFor = v => pad + (1 - (v - minV) / span) * (H - pad * 2);
+      const path = pts.map((p, i) => `${i === 0 ? "M" : "L"}${xFor(i).toFixed(1)},${yFor(Number(p[metric])).toFixed(1)}`).join(" ");
+      const dots = pts.map((p, i) => `<circle cx="${xFor(i)}" cy="${yFor(Number(p[metric]))}" r="3.5" fill="#38bdf8"></circle>`).join("");
+      const firstVal = vals[0], lastVal = vals[vals.length - 1], diff = lastVal - firstVal;
+      const diffStr = `${diff > 0 ? "+" : ""}${diff.toFixed(1)}${unit}`;
+      box.innerHTML = `
+        <div class="spark-wrap">
+          <div style="display:flex;justify-content:space-between;font-size:0.76rem;color:var(--muted);margin-bottom:4px;">
+            <span>İlk: ${firstVal.toFixed(1)}${unit}</span>
+            <strong style="color:var(--accent);">Son: ${lastVal.toFixed(1)}${unit} (${diffStr})</strong>
+          </div>
+          <svg viewBox="0 0 ${W} ${H}">
+            <path d="${path}" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linejoin="round" />
+            ${dots}
+          </svg>
+        </div>
+      `;
+    }
+
+    function renderBodyView() {
+      document.getElementById("bHeight").value = state.bodyProfile.height || "";
+      document.getElementById("bSex").value = state.bodyProfile.sex || "male";
+      updateBodyFatLivePreview();
+
+      const latest = state.bodyLogs.length ? state.bodyLogs[state.bodyLogs.length - 1] : null;
+      const prev = state.bodyLogs.length >= 2 ? state.bodyLogs[state.bodyLogs.length - 2] : null;
+
+      const deltaStr = (cur, old, unit) => {
+        if (cur == null || old == null) return "İlk ölçüm";
+        const d = cur - old;
+        if (Math.abs(d) < 0.05) return "Değişim yok";
+        return `${d > 0 ? "+" : ""}${d.toFixed(1)}${unit} önceki ölçüme göre`;
+      };
+
+      const h = state.bodyProfile.height;
+      const bmi = latest?.weight && h ? (latest.weight / Math.pow(h / 100, 2)).toFixed(1) : null;
+      const lbm = latest?.weight && latest?.bodyFat ? (latest.weight * (1 - latest.bodyFat / 100)).toFixed(1) : null;
+
+      document.getElementById("bodyKpiGrid").innerHTML = `
+        <div class="body-kpi">
+          <span>Güncel Kilo</span>
+          <strong>${latest?.weight ? `${latest.weight.toFixed(1)} kg` : "—"}</strong>
+          <small>${latest?.weight ? deltaStr(latest.weight, prev?.weight, " kg") : "Ölçüm girilmedi"}</small>
+        </div>
+        <div class="body-kpi">
+          <span>Yağ Oranı</span>
+          <strong style="color:var(--accent);">${latest?.bodyFat ? `%${latest.bodyFat.toFixed(1)}` : "—"}</strong>
+          <small>${latest?.bodyFat ? deltaStr(latest.bodyFat, prev?.bodyFat, "%") : "Boy + bel + boyun gir"}</small>
+        </div>
+        <div class="body-kpi">
+          <span>Yağsız Kütle</span>
+          <strong>${lbm ? `${lbm} kg` : "—"}</strong>
+          <small>${bmi ? `BMI: ${bmi}` : "Kilo + yağ oranı ile"}</small>
+        </div>
+        <div class="body-kpi">
+          <span>Bel / Kol</span>
+          <strong>${latest?.waist || latest?.arm ? `${latest?.waist ? latest.waist : "—"} / ${latest?.arm ? latest.arm : "—"} cm` : "—"}</strong>
+          <small>${latest ? relativeDay(latest.date) : "Ölçüm yok"}</small>
+        </div>
+      `;
+
+      renderBodyChart();
+
+      const histEl = document.getElementById("bodyHistoryList");
+      if (!state.bodyLogs.length) {
+        histEl.innerHTML = `<div class="empty" style="padding:18px 8px;">Henüz vücut ölçümü yok.</div>`;
+        return;
+      }
+
+      histEl.innerHTML = state.bodyLogs.slice().reverse().map(b => {
+        const tags = [];
+        if (b.waist) tags.push(`Bel ${b.waist}`);
+        if (b.neck) tags.push(`Boyun ${b.neck}`);
+        if (b.hip) tags.push(`Kalça ${b.hip}`);
+        if (b.shoulder) tags.push(`Omuz ${b.shoulder}`);
+        if (b.chest) tags.push(`Göğüs ${b.chest}`);
+        if (b.arm) tags.push(`Kol ${b.arm}`);
+        if (b.thigh) tags.push(`Bacak ${b.thigh}`);
+        return `
+          <div class="log-row">
+            <div class="log-main">
+              <div class="log-name">${relativeDay(b.date)} &mdash; ${fmtDateTR(b.date)}</div>
+              <div class="body-tags">${tags.map(t => `<span class="body-tag">${esc(t)} cm</span>`).join("")}</div>
+            </div>
+            <div class="log-stats">
+              <strong>${b.weight ? `${b.weight.toFixed(1)} kg` : "—"}</strong>
+              <span>${b.bodyFat ? `%${b.bodyFat.toFixed(1)} yağ` : "Yağ: —"}</span>
+            </div>
+            <button class="btn-icon del" data-del-body="${esc(b.id)}" aria-label="Sil">&times;</button>
+          </div>
+        `;
+      }).join("");
+    }
+
     function render() {
       renderHeader();
       document.getElementById("view-log").classList.toggle("hidden", currentNav !== "log");
       document.getElementById("view-history").classList.toggle("hidden", currentNav !== "history");
+      document.getElementById("view-body").classList.toggle("hidden", currentNav !== "body");
       document.getElementById("view-manage").classList.toggle("hidden", currentNav !== "manage");
       document.querySelectorAll(".nav-btn").forEach(b => {
         b.classList.toggle("active", b.dataset.nav === currentNav);
@@ -1658,6 +1988,7 @@
 
       if (currentNav === "log") renderLogView();
       else if (currentNav === "history") renderHistoryView();
+      else if (currentNav === "body") renderBodyView();
       else renderManageView();
     }
 
@@ -2004,6 +2335,8 @@
             logs: parsed.logs,
             sessions: Array.isArray(parsed.sessions) ? parsed.sessions : [],
             activeSession: parsed.activeSession || null,
+            bodyProfile: parsed.bodyProfile || { height: null, sex: "male" },
+            bodyLogs: Array.isArray(parsed.bodyLogs) ? parsed.bodyLogs : [],
             lastGroup: parsed.lastGroup || DEFAULT_GROUPS[0]
           };
           if (!state.groups.includes(activeGroup)) activeGroup = state.groups[0];
@@ -2045,6 +2378,85 @@
       saveState();
       render();
       toast("Kayıtlar temizlendi");
+    });
+
+    // Body measurements events
+    ["bHeight", "bSex", "bWeight", "bWaist", "bNeck", "bHip"].forEach(id => {
+      document.getElementById(id).addEventListener("input", updateBodyFatLivePreview);
+      document.getElementById(id).addEventListener("change", updateBodyFatLivePreview);
+    });
+
+    document.getElementById("bodyMetricSelect").addEventListener("change", renderBodyChart);
+
+    document.getElementById("btnSaveBody").addEventListener("click", () => {
+      const readOpt = id => {
+        const v = Number(document.getElementById(id).value);
+        return v > 0 ? Math.round(v * 10) / 10 : null;
+      };
+      const height = readOpt("bHeight");
+      const sex = document.getElementById("bSex").value === "female" ? "female" : "male";
+      const weight = readOpt("bWeight");
+      const waist = readOpt("bWaist");
+      const neck = readOpt("bNeck");
+      const hip = sex === "female" ? readOpt("bHip") : null;
+      const arm = readOpt("bArm");
+      const chest = readOpt("bChest");
+      const shoulder = readOpt("bShoulder");
+      const thigh = readOpt("bThigh");
+
+      if (!weight && !waist && !neck && !arm && !chest && !shoulder && !thigh) {
+        return toast("En az bir ölçüm gir");
+      }
+
+      if (height) state.bodyProfile.height = height;
+      state.bodyProfile.sex = sex;
+      const bodyFat = calcNavyBodyFat({ sex, height: state.bodyProfile.height, waist, neck, hip });
+
+      state.bodyLogs.push({
+        id: "b-" + uid(),
+        date: todayISO(),
+        weight,
+        waist,
+        neck,
+        hip,
+        arm,
+        chest,
+        shoulder,
+        thigh,
+        bodyFat
+      });
+      saveState();
+
+      ["bWeight", "bWaist", "bNeck", "bHip", "bArm", "bChest", "bShoulder", "bThigh"].forEach(id => {
+        document.getElementById(id).value = "";
+      });
+      renderBodyView();
+      toast(bodyFat ? `Ölçüm kaydedildi • Yağ: %${bodyFat.toFixed(1)}` : "Ölçüm kaydedildi ✓");
+    });
+
+    document.getElementById("bodyHistoryList").addEventListener("click", e => {
+      const btn = e.target.closest("[data-del-body]");
+      if (!btn) return;
+      if (!confirm("Bu ölçüm kaydı silinsin mi?")) return;
+      state.bodyLogs = state.bodyLogs.filter(b => b.id !== btn.dataset.delBody);
+      saveState();
+      renderBodyView();
+      toast("Ölçüm silindi");
+    });
+
+    document.getElementById("btnExportBodyCsv").addEventListener("click", () => {
+      const rows = [["Tarih", "Kilo (kg)", "Yağ Oranı (%)", "Bel (cm)", "Boyun (cm)", "Kalça (cm)", "Omuz (cm)", "Göğüs (cm)", "Kol (cm)", "Bacak (cm)"]];
+      for (const b of state.bodyLogs) {
+        rows.push([b.date, b.weight ?? "", b.bodyFat ?? "", b.waist ?? "", b.neck ?? "", b.hip ?? "", b.shoulder ?? "", b.chest ?? "", b.arm ?? "", b.thigh ?? ""]);
+      }
+      const csv = "\uFEFF" + rows.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(";")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `gym-log-vucut-${todayISO()}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
     });
 
     // Service Worker for 100% offline iPhone PWA support
