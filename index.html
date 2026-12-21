@@ -128,15 +128,81 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 10px 14px;
+      border-radius: 14px;
+      padding: 11px 13px;
       margin-bottom: 12px;
       font-size: 0.84rem;
       color: var(--muted);
     }
     .today-banner strong { color: var(--text); }
+    .today-banner.active-workout {
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.14) 0%, rgba(56, 189, 248, 0.1) 100%);
+      border-color: rgba(34, 197, 94, 0.45);
+    }
+    .session-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .session-live-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ok);
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.8);
+      flex: 0 0 auto;
+    }
+    .session-sub {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+    .session-btn {
+      flex: 0 0 auto;
+      border: none;
+      border-radius: 11px;
+      padding: 9px 14px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+      white-space: nowrap;
+    }
+    .session-btn.start {
+      background: var(--accent);
+      color: #06131f;
+    }
+    .session-btn.finish {
+      background: var(--ok);
+      color: #052e16;
+    }
+    .session-summary-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0 0 10px;
+    }
+    .sum-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px 9px;
+    }
 
     .exercise-list {
       display: flex;
@@ -942,6 +1008,7 @@
     let editingLogId = null;
     let modalMode = "simple";
     let draftSetRows = [];
+    let sessionTicker = null;
 
     // Rest timer state (uses Date.now() so iPhone screen lock doesn't drift)
     let restEndAt = null;
@@ -1101,6 +1168,8 @@
             groups: [...DEFAULT_GROUPS],
             exercises: [...DEFAULT_EXERCISES],
             logs: [],
+            sessions: [],
+            activeSession: null,
             lastGroup: "Omuz"
           };
         }
@@ -1109,6 +1178,8 @@
           groups: Array.isArray(parsed.groups) && parsed.groups.length ? parsed.groups : [...DEFAULT_GROUPS],
           exercises: Array.isArray(parsed.exercises) ? parsed.exercises : [...DEFAULT_EXERCISES],
           logs: Array.isArray(parsed.logs) ? parsed.logs : [],
+          sessions: Array.isArray(parsed.sessions) ? parsed.sessions : [],
+          activeSession: parsed.activeSession && parsed.activeSession.id ? parsed.activeSession : null,
           lastGroup: parsed.lastGroup || "Omuz"
         };
       } catch {
@@ -1116,9 +1187,99 @@
           groups: [...DEFAULT_GROUPS],
           exercises: [...DEFAULT_EXERCISES],
           logs: [],
+          sessions: [],
+          activeSession: null,
           lastGroup: "Omuz"
         };
       }
+    }
+
+    function fmtElapsed(ms) {
+      const totalSec = Math.max(0, Math.floor(ms / 1000));
+      const h = Math.floor(totalSec / 3600);
+      const m = Math.floor((totalSec % 3600) / 60);
+      const s = totalSec % 60;
+      if (h > 0) return `${h}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function calcLogVolume(l) {
+      if (Array.isArray(l.setsDetail) && l.setsDetail.length) {
+        return l.setsDetail.reduce((sum, s) => sum + ((Number(s.weight) || 0) * (Number(s.reps) || 0)), 0);
+      }
+      return (Number(l.weight) || 0) * (Number(l.sets) || 0) * (Number(l.reps) || 0);
+    }
+
+    function startWorkoutSession(silent = false) {
+      if (state.activeSession) return state.activeSession;
+      const now = new Date();
+      state.activeSession = {
+        id: "ses-" + uid(),
+        date: todayISO(),
+        startedAt: Date.now(),
+        startTime: `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`
+      };
+      saveState();
+      ensureSessionTicker();
+      if (!silent) {
+        renderLogView();
+        toast("Antrenman başladı — iyi idmanlar!");
+      }
+      return state.activeSession;
+    }
+
+    function finishWorkoutSession() {
+      const ses = state.activeSession;
+      if (!ses) return;
+      const sesLogs = state.logs.filter(l => l.sessionId === ses.id);
+      if (!sesLogs.length) {
+        if (!confirm("Henüz hareket girilmedi. Antrenmanı iptal edelim mi?")) return;
+        state.activeSession = null;
+        saveState();
+        stopSessionTicker();
+        renderLogView();
+        toast("Antrenman iptal edildi");
+        return;
+      }
+      const durationMin = Math.max(1, Math.round((Date.now() - ses.startedAt) / 60000));
+      const now = new Date();
+      const endTime = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+      const groups = [...new Set(sesLogs.map(l => l.group))];
+      const totalSets = sesLogs.reduce((a, l) => a + (Number(l.sets) || 0), 0);
+      const totalVolume = Math.round(sesLogs.reduce((a, l) => a + calcLogVolume(l), 0));
+
+      state.sessions.push({
+        id: ses.id,
+        date: ses.date,
+        startTime: ses.startTime,
+        endTime,
+        durationMin,
+        groups,
+        exerciseCount: new Set(sesLogs.map(l => l.exerciseId)).size,
+        totalSets,
+        totalVolume
+      });
+      state.activeSession = null;
+      saveState();
+      stopSessionTicker();
+      render();
+      toast(`Antrenman bitti! ${durationMin} dk • ${totalSets} set`);
+    }
+
+    function ensureSessionTicker() {
+      clearInterval(sessionTicker);
+      if (!state.activeSession) return;
+      sessionTicker = setInterval(() => {
+        const el = document.getElementById("sessionTimerText");
+        if (el && state.activeSession) {
+          el.textContent = fmtElapsed(Date.now() - state.activeSession.startedAt);
+        }
+      }, 1000);
+    }
+
+    function stopSessionTicker() {
+      clearInterval(sessionTicker);
+      sessionTicker = null;
     }
 
     function saveState() {
@@ -1184,9 +1345,17 @@
       return null;
     }
 
+    function getActiveSessionLogsForEx(exId) {
+      if (state.activeSession) {
+        return state.logs.filter(l => l.sessionId === state.activeSession.id && l.exerciseId === exId);
+      }
+      return [];
+    }
+
     function getTodayLogsForEx(exId) {
+      if (state.activeSession) return getActiveSessionLogsForEx(exId);
       const t = todayISO();
-      return state.logs.filter(l => l.date === t && l.exerciseId === exId);
+      return state.logs.filter(l => l.date === t && !l.sessionId && l.exerciseId === exId);
     }
 
     function renderHeader() {
@@ -1206,13 +1375,39 @@
         <button class="chip ${g === activeGroup ? "active" : ""}" data-group="${esc(g)}">${esc(g)}</button>
       `).join("");
 
-      const today = todayISO();
-      const todayLogs = state.logs.filter(l => l.date === today);
-      const uniqueToday = new Set(todayLogs.map(l => l.exerciseId)).size;
-      const totalSetsToday = todayLogs.reduce((acc, l) => acc + (Number(l.sets) || 0), 0);
-      document.getElementById("todayBanner").innerHTML = todayLogs.length
-        ? `<span>Bugün: <strong>${uniqueToday} hareket</strong> &bull; <strong>${totalSetsToday} set</strong></span><span>${esc(activeGroup)}</span>`
-        : `<span>Bugün henüz kayıt yok</span><span>Bir harekete dokun</span>`;
+      const banner = document.getElementById("todayBanner");
+      if (state.activeSession) {
+        const sesLogs = state.logs.filter(l => l.sessionId === state.activeSession.id);
+        const uniqueEx = new Set(sesLogs.map(l => l.exerciseId)).size;
+        const totalSets = sesLogs.reduce((acc, l) => acc + (Number(l.sets) || 0), 0);
+        const totalVol = Math.round(sesLogs.reduce((acc, l) => acc + calcLogVolume(l), 0));
+        banner.className = "today-banner active-workout";
+        banner.innerHTML = `
+          <div class="session-meta">
+            <div class="session-live-row">
+              <span class="live-dot"></span>
+              <span>Antrenman</span>
+              <span id="sessionTimerText">${fmtElapsed(Date.now() - state.activeSession.startedAt)}</span>
+            </div>
+            <div class="session-sub">${uniqueEx} hareket &bull; ${totalSets} set${totalVol > 0 ? ` &bull; ${totalVol.toLocaleString("tr-TR")} kg` : ""}</div>
+          </div>
+          <button type="button" class="session-btn finish" id="btnFinishSession">Bitir ✓</button>
+        `;
+        ensureSessionTicker();
+      } else {
+        banner.className = "today-banner";
+        const lastSes = state.sessions.length ? state.sessions[state.sessions.length - 1] : null;
+        const subText = lastSes
+          ? `Son: ${lastSes.groups.join(" • ")} (${relativeDay(lastSes.date)}, ${lastSes.durationMin} dk)`
+          : "Hazır olduğunda başlat ve hareketleri gir";
+        banner.innerHTML = `
+          <div class="session-meta">
+            <strong style="font-size:0.9rem;">Yeni Antrenman</strong>
+            <div class="session-sub">${esc(subText)}</div>
+          </div>
+          <button type="button" class="session-btn start" id="btnStartSession">Başlat</button>
+        `;
+      }
 
       const list = document.getElementById("exerciseList");
       const items = state.exercises.filter(e => e.group === activeGroup);
@@ -1309,13 +1504,87 @@
         return;
       }
 
+      const prIds = computePrLogIds();
+
+      // When filtering a single exercise, group by date as before;
+      // When viewing "all", show clean Workout Session cards!
+      if (filterId === "all") {
+        const sessionMap = {};
+        for (const s of state.sessions) sessionMap[s.id] = s;
+
+        const cards = [];
+        const logsBySession = {};
+        const orphanByDate = {};
+
+        for (const l of filtered) {
+          if (l.sessionId && sessionMap[l.sessionId]) {
+            if (!logsBySession[l.sessionId]) logsBySession[l.sessionId] = [];
+            logsBySession[l.sessionId].push(l);
+          } else if (l.sessionId && state.activeSession && l.sessionId === state.activeSession.id) {
+            if (!logsBySession[l.sessionId]) logsBySession[l.sessionId] = [];
+            logsBySession[l.sessionId].push(l);
+          } else {
+            if (!orphanByDate[l.date]) orphanByDate[l.date] = [];
+            orphanByDate[l.date].push(l);
+          }
+        }
+
+        const seenSessions = new Set();
+        for (const l of filtered) {
+          if (l.sessionId && !seenSessions.has(l.sessionId) && logsBySession[l.sessionId]) {
+            seenSessions.add(l.sessionId);
+            const entries = logsBySession[l.sessionId];
+            const ses = sessionMap[l.sessionId];
+            const isLive = !ses && state.activeSession && state.activeSession.id === l.sessionId;
+            const groups = ses ? ses.groups : [...new Set(entries.map(e => e.group))];
+            const totalSets = entries.reduce((a, x) => a + (Number(x.sets) || 0), 0);
+            const totalVol = Math.round(entries.reduce((a, x) => a + calcLogVolume(x), 0));
+            const durText = ses ? `${ses.durationMin} dk` : (isLive ? "Devam ediyor" : "");
+            const date = ses ? ses.date : entries[0].date;
+
+            cards.push(`
+              <div class="section-card date-group">
+                <div class="date-header">
+                  <strong>${esc(groups.join(" • "))}</strong>
+                  <span>${relativeDay(date)} &bull; ${fmtDateTR(date)}</span>
+                </div>
+                <div class="session-summary-pills">
+                  ${durText ? `<span class="sum-pill">${esc(durText)}</span>` : ""}
+                  <span class="sum-pill">${entries.length} hareket</span>
+                  <span class="sum-pill">${totalSets} set</span>
+                  ${totalVol > 0 ? `<span class="sum-pill">${totalVol.toLocaleString("tr-TR")} kg hacim</span>` : ""}
+                </div>
+                ${entries.map(item => renderHistoryLogRow(item, prIds)).join("")}
+              </div>
+            `);
+          }
+        }
+
+        const orphanDates = Object.keys(orphanByDate).sort((a, b) => b.localeCompare(a));
+        for (const date of orphanDates) {
+          const entries = orphanByDate[date];
+          const groupsText = [...new Set(entries.map(e => e.group))].join(" • ");
+          cards.push(`
+            <div class="section-card date-group">
+              <div class="date-header">
+                <strong>${relativeDay(date)} &mdash; ${fmtDateTR(date)}</strong>
+                <span>${esc(groupsText)}</span>
+              </div>
+              ${entries.map(item => renderHistoryLogRow(item, prIds)).join("")}
+            </div>
+          `);
+        }
+
+        container.innerHTML = cards.join("");
+        return;
+      }
+
       const byDate = {};
       for (const l of filtered) {
         if (!byDate[l.date]) byDate[l.date] = [];
         byDate[l.date].push(l);
       }
 
-      const prIds = computePrLogIds();
       const dates = Object.keys(byDate).sort((a, b) => b.localeCompare(a));
       container.innerHTML = dates.map(date => {
         const entries = byDate[date];
@@ -1326,29 +1595,31 @@
               <strong>${relativeDay(date)} &mdash; ${fmtDateTR(date)}</strong>
               <span>${esc(groupsText)}</span>
             </div>
-            ${entries.map(l => {
-              const hasDetail = Array.isArray(l.setsDetail) && l.setsDetail.length > 0;
-              const subText = hasDetail
-                ? l.setsDetail.map(s => `${fmtKg(s.weight)}×${s.reps}`).join(" · ")
-                : `${l.sets} set × ${l.reps} tekrar`;
-              const isPr = prIds.has(l.id);
-              return `
-              <div class="log-row">
-                <div class="log-main">
-                  <div class="log-name">${esc(l.exerciseName)}${isPr ? `<span class="pr-tag">PR</span>` : ""}</div>
-                  <div class="log-meta">${esc(l.group)}${l.time ? ` &bull; ${esc(l.time)}` : ""}${l.note ? ` &bull; ${esc(l.note)}` : ""}</div>
-                </div>
-                <div class="log-stats">
-                  <strong>${hasDetail ? `Max ${fmtKg(l.weight)} kg` : `${fmtKg(l.weight)} kg`}</strong>
-                  <span>${esc(subText)}</span>
-                </div>
-                <button class="btn-icon del" data-del-log="${esc(l.id)}" aria-label="Sil">&times;</button>
-              </div>
-            `;
-            }).join("")}
+            ${entries.map(item => renderHistoryLogRow(item, prIds)).join("")}
           </div>
         `;
       }).join("");
+    }
+
+    function renderHistoryLogRow(l, prIds) {
+      const hasDetail = Array.isArray(l.setsDetail) && l.setsDetail.length > 0;
+      const subText = hasDetail
+        ? l.setsDetail.map(s => `${fmtKg(s.weight)}×${s.reps}`).join(" · ")
+        : `${l.sets} set × ${l.reps} tekrar`;
+      const isPr = prIds.has(l.id);
+      return `
+        <div class="log-row">
+          <div class="log-main">
+            <div class="log-name">${esc(l.exerciseName)}${isPr ? `<span class="pr-tag">PR</span>` : ""}</div>
+            <div class="log-meta">${esc(l.group)}${l.time ? ` &bull; ${esc(l.time)}` : ""}${l.note ? ` &bull; ${esc(l.note)}` : ""}</div>
+          </div>
+          <div class="log-stats">
+            <strong>${hasDetail ? `Max ${fmtKg(l.weight)} kg` : `${fmtKg(l.weight)} kg`}</strong>
+            <span>${esc(subText)}</span>
+          </div>
+          <button class="btn-icon del" data-del-log="${esc(l.id)}" aria-label="Sil">&times;</button>
+        </div>
+      `;
     }
 
     function renderManageView() {
@@ -1492,6 +1763,11 @@
       renderLogView();
     });
 
+    document.getElementById("todayBanner").addEventListener("click", e => {
+      if (e.target.closest("#btnStartSession")) return startWorkoutSession(false);
+      if (e.target.closest("#btnFinishSession")) return finishWorkoutSession();
+    });
+
     document.getElementById("exerciseList").addEventListener("click", e => {
       const btn = e.target.closest("[data-open-ex]");
       if (!btn) return;
@@ -1609,10 +1885,12 @@
           if (setsDetail) target.setsDetail = setsDetail;
           else delete target.setsDetail;
         }
-        msg = isNewPr ? `Güncellendi — Yeni PR! ${fmtKg(weight)} kg` : "Bugünkü kayıt güncellendi ✓";
+        msg = isNewPr ? `Güncellendi — Yeni PR! ${fmtKg(weight)} kg` : "Kayıt güncellendi ✓";
       } else {
+        const ses = startWorkoutSession(true);
         const entry = {
           id: uid(),
+          sessionId: ses.id,
           date: todayISO(),
           time,
           group: ex.group,
@@ -1724,6 +2002,8 @@
             groups: Array.isArray(parsed.groups) && parsed.groups.length ? parsed.groups : [...DEFAULT_GROUPS],
             exercises: parsed.exercises,
             logs: parsed.logs,
+            sessions: Array.isArray(parsed.sessions) ? parsed.sessions : [],
+            activeSession: parsed.activeSession || null,
             lastGroup: parsed.lastGroup || DEFAULT_GROUPS[0]
           };
           if (!state.groups.includes(activeGroup)) activeGroup = state.groups[0];
@@ -1759,6 +2039,9 @@
     document.getElementById("btnResetLogs").addEventListener("click", () => {
       if (!confirm("TÜM antrenman kayıtları silinsin mi? (Hareket listen kalır.)")) return;
       state.logs = [];
+      state.sessions = [];
+      state.activeSession = null;
+      stopSessionTicker();
       saveState();
       render();
       toast("Kayıtlar temizlendi");
