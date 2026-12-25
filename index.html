@@ -2308,8 +2308,7 @@
 
   <div class="toast" id="toast"></div>
 
-  <script src="./three.min.js"></script>
-  <script src="./body3d.js"></script>
+  <script src="./turntable360.js"></script>
   <script>
     const STORAGE_KEY = "gym_log_pwa_v1";
 
@@ -4346,19 +4345,19 @@
       renderBodyMap();
     }
 
-    // Initialize real 360° 3D body stage (falls back cleanly to 2D SVG if WebGL unavailable)
+    // Initialize seamless 360° real-render turntable stage (falls back cleanly to 2D SVG if needed)
     (function initBody3D() {
       const container = document.getElementById("body3dContainer");
       const wrap = document.getElementById("body3dWrap");
       const svgFallback = document.getElementById("bodyMapSvg");
       const angleEl = document.getElementById("body3dAngle");
-      if (!container || typeof window.createBody3D !== "function") {
+      if (!container || typeof window.createTurntable360 !== "function") {
         if (wrap) wrap.classList.add("hidden");
         if (svgFallback) svgFallback.classList.remove("hidden");
         return;
       }
       try {
-        body3dInstance = window.createBody3D(container, {
+        body3dInstance = window.createTurntable360(container, {
           onSelectMuscle(group, legSide) {
             if (!state.groups.includes(group)) return;
             if (group === "Bacak" && legSide) legViewSide = legSide;
@@ -4373,7 +4372,7 @@
           }
         });
       } catch (err) {
-        console.warn("3D fallback:", err);
+        console.warn("Turntable fallback:", err);
         if (wrap) wrap.classList.add("hidden");
         if (svgFallback) svgFallback.classList.remove("hidden");
       }

@@ -1,10 +1,11 @@
-const CACHE_NAME = "gym-log-cache-v14";
+const CACHE_NAME = "gym-log-cache-v15";
+const TURNTABLE_FRAMES = Array.from({ length: 33 }, (_, i) => `./turntable/f_${String(i).padStart(2, "0")}.webp`);
 const ASSETS = [
   "./",
   "./index.html",
   "./manifest.json",
-  "./three.min.js",
-  "./body3d.js",
+  "./turntable360.js",
+  ...TURNTABLE_FRAMES,
   "./body-map.jpg",
   "./shoulder-map.jpg",
   "./chest-map.jpg",
