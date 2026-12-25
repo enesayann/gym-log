@@ -872,6 +872,282 @@
       padding: 2px 7px;
       font-variant-numeric: tabular-nums;
     }
+
+    /* Cardio Effort 1-10 Picker */
+    .effort-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+    .effort-btn {
+      height: 44px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: #0b1019;
+      color: var(--muted);
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .effort-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #06131f;
+    }
+    .effort-scale {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .cardio-preview {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--accent-soft);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 12px;
+      padding: 9px 12px;
+      margin-bottom: 14px;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+    }
+    .cardio-preview strong {
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Interactive Male Body Muscle Map */
+    .body-map-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 12px 10px;
+      margin-bottom: 10px;
+    }
+    .body-map-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .body-map-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .body-map-active-pill {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 0.74rem;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+    .body-map-toggle {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .body-map-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .body-map-svg {
+      width: 100%;
+      max-width: 380px;
+      height: auto;
+      display: block;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .bm-silhouette {
+      fill: #172133;
+      stroke: #2c3e5c;
+      stroke-width: 1.5;
+      stroke-linejoin: round;
+    }
+    .bm-detail {
+      fill: none;
+      stroke: #273752;
+      stroke-width: 1.1;
+      stroke-linecap: round;
+      pointer-events: none;
+    }
+    .bm-caption {
+      fill: #64748b;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-anchor: middle;
+      pointer-events: none;
+    }
+    .muscle-zone {
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .muscle-zone path {
+      fill: rgba(148, 163, 184, 0.22);
+      stroke: rgba(148, 163, 184, 0.55);
+      stroke-width: 1.3;
+      stroke-linejoin: round;
+      transition: fill 0.14s ease, stroke 0.14s ease;
+    }
+    .muscle-zone:hover path {
+      fill: rgba(56, 189, 248, 0.35);
+      stroke: rgba(56, 189, 248, 0.85);
+    }
+    .muscle-zone.done-today path {
+      fill: rgba(34, 197, 94, 0.32);
+      stroke: rgba(34, 197, 94, 0.85);
+    }
+    .muscle-zone.active path {
+      fill: rgba(56, 189, 248, 0.62);
+      stroke: #38bdf8;
+      stroke-width: 1.8;
+    }
+    .muscle-zone.active.done-today path {
+      fill: rgba(34, 197, 94, 0.62);
+      stroke: #4ade80;
+      stroke-width: 1.8;
+    }
+    .body-map-legend {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 4px;
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+    .body-map-legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .bm-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* Weekly Muscle Analysis */
+    .wa-tabs {
+      display: flex;
+      gap: 4px;
+      background: #0b1019;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 2px;
+    }
+    .wa-tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 7px;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .wa-tab.active {
+      background: var(--surface-2);
+      color: var(--accent);
+    }
+    .wa-summary {
+      font-size: 0.82rem;
+      line-height: 1.4;
+      color: #cbd5e1;
+      background: #0b1019;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 11px;
+      margin-bottom: 10px;
+    }
+    .wa-summary strong { color: var(--text); }
+    .wa-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .wa-row {
+      display: grid;
+      grid-template-columns: 78px 1fr 78px;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+    }
+    .wa-name {
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .wa-bar-track {
+      height: 8px;
+      background: #0b1019;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .wa-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.2s ease;
+    }
+    .wa-bar-fill.none { background: var(--danger); width: 0%; }
+    .wa-bar-fill.low { background: var(--gold); }
+    .wa-bar-fill.good { background: var(--ok); }
+    .wa-stat {
+      text-align: right;
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .wa-stat.none { color: #fca5a5; }
+    .wa-stat.low { color: var(--gold); }
+    .wa-stat.good { color: var(--ok); }
+    .wa-cardio-foot {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(37, 50, 74, 0.7);
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .wa-cardio-foot strong { color: var(--accent); }
+    .wa-footnote {
+      margin-top: 8px;
+      font-size: 0.7rem;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+    .wa-sub-ind {
+      display: block;
+      font-size: 0.65rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
   </style>
 </head>
 <body>
@@ -886,6 +1162,88 @@
 
     <!-- TAB 1: LOG -->
     <main id="view-log">
+      <div class="body-map-card" id="bodyMapCard">
+        <div class="body-map-head">
+          <div class="body-map-title">
+            <span>Bölge Seç</span>
+            <span class="body-map-active-pill" id="bodyMapActiveLabel">Omuz</span>
+          </div>
+          <button type="button" class="body-map-toggle" id="btnToggleBodyMap">Gizle</button>
+        </div>
+        <div class="body-map-wrap" id="bodyMapWrap">
+          <svg class="body-map-svg" id="bodyMapSvg" viewBox="0 0 360 228" role="img" aria-label="İnteraktif kas grubu seçici">
+            <!-- FRONT VIEW (cx = 90) -->
+            <text class="bm-caption" x="90" y="12">ÖN</text>
+            <!-- Head & Neck -->
+            <ellipse class="bm-silhouette" cx="90" cy="30" rx="11.5" ry="14" />
+            <path class="bm-silhouette" d="M83,42 L97,42 L100,51 L80,51 Z" />
+            <!-- Front Torso, Arms & Legs Silhouette -->
+            <path class="bm-silhouette" d="M80,50 L60,53 C51,55 46,62 45,73 L39,105 L34,132 C33,137 38,139 41,135 L48,108 L54,84 L58,84 L62,115 L63,132 L57,172 L56,210 C56,216 64,218 67,211 L73,174 L84,142 L90,142 L96,142 L107,174 L113,211 C116,218 124,216 124,210 L123,172 L117,132 L118,115 L122,84 L126,84 L132,108 L139,135 C142,139 147,137 146,132 L141,105 L135,73 C134,62 129,55 120,53 L100,50 Z" />
+            <!-- Subtle Abs & Leg Contour Details -->
+            <path class="bm-detail" d="M90,82 L90,124 M79,90 Q90,92 101,90 M80,101 Q90,103 100,101 M81,112 Q90,114 99,112 M71,148 Q75,165 73,182 M109,148 Q105,165 107,182" />
+
+            <!-- Clickable Front: OMUZ (Front/Side Delts) -->
+            <g class="muscle-zone" data-muscle-group="Omuz">
+              <path d="M62,53 C51,55 46,62 45,73 C49,75 56,73 60,67 C62,62 63,57 62,53 Z" />
+              <path d="M118,53 C129,55 134,62 135,73 C131,75 124,73 120,67 C118,62 117,57 118,53 Z" />
+            </g>
+            <!-- Clickable Front: GÖĞÜS (Pecs) -->
+            <g class="muscle-zone" data-muscle-group="Göğüs">
+              <path d="M63,56 C70,54 81,55 88,59 L88,80 C79,83 68,81 62,75 C60,69 61,61 63,56 Z" />
+              <path d="M117,56 C110,54 99,55 92,59 L92,80 C101,83 112,81 118,75 C120,69 119,61 117,56 Z" />
+            </g>
+            <!-- Clickable Front: BICEPS -->
+            <g class="muscle-zone" data-muscle-group="Biceps">
+              <path d="M45,75 C49,75 55,74 58,78 L54,102 C50,105 44,103 42,98 Z" />
+              <path d="M135,75 C131,75 125,74 122,78 L126,102 C130,105 136,103 138,98 Z" />
+            </g>
+            <!-- Clickable Front: BACAK (Quads) -->
+            <g class="muscle-zone" data-muscle-group="Bacak">
+              <path d="M64,132 L84,138 L76,178 L60,174 Z" />
+              <path d="M116,132 L96,138 L104,178 L120,174 Z" />
+            </g>
+
+            <!-- BACK VIEW (cx = 270) -->
+            <text class="bm-caption" x="270" y="12">ARKA</text>
+            <!-- Head & Neck -->
+            <ellipse class="bm-silhouette" cx="270" cy="30" rx="11.5" ry="14" />
+            <path class="bm-silhouette" d="M263,42 L277,42 L281,51 L259,51 Z" />
+            <!-- Back Torso, Arms & Legs Silhouette -->
+            <path class="bm-silhouette" d="M260,50 L240,53 C231,55 226,62 225,73 L219,105 L214,132 C213,137 218,139 221,135 L228,108 L234,84 L238,84 L242,115 L243,132 L237,172 L236,210 C236,216 244,218 247,211 L253,174 L264,142 L270,142 L276,142 L287,174 L293,211 C296,218 304,216 304,210 L303,172 L297,132 L298,115 L302,84 L306,84 L312,108 L319,135 C322,139 327,137 326,132 L321,105 L315,73 C314,62 309,55 300,53 L280,50 Z" />
+            <!-- Subtle Glutes, Hamstrings & Calves Details -->
+            <path class="bm-detail" d="M270,118 L270,141 M246,134 Q258,144 269,139 M294,134 Q282,144 271,139 M247,178 Q251,192 248,205 M293,178 Q289,192 292,205" />
+
+            <!-- Clickable Back: OMUZ (Rear Delts) -->
+            <g class="muscle-zone" data-muscle-group="Omuz">
+              <path d="M242,53 C231,55 226,62 225,73 C230,75 236,73 240,67 C242,62 243,57 242,53 Z" />
+              <path d="M298,53 C309,55 314,62 315,73 C310,75 304,73 300,67 C298,62 297,57 298,53 Z" />
+            </g>
+            <!-- Clickable Back: SIRT (Traps + Lats + Mid Back) -->
+            <g class="muscle-zone" data-muscle-group="Sırt">
+              <path d="M262,48 L278,48 L296,55 C299,66 300,79 296,94 L288,118 L270,122 L252,118 L244,94 C240,79 241,66 244,55 Z" />
+            </g>
+            <!-- Spine detail on top of back -->
+            <path class="bm-detail" d="M270,54 L270,116 M255,70 Q270,78 285,70" />
+            <!-- Clickable Back: TRICEPS -->
+            <g class="muscle-zone" data-muscle-group="Triceps">
+              <path d="M225,75 C229,75 235,74 238,78 L234,102 C230,105 224,103 222,98 Z" />
+              <path d="M315,75 C311,75 305,74 302,78 L306,102 C310,105 316,103 318,98 Z" />
+            </g>
+            <!-- Clickable Back: BACAK (Hamstrings & Calves) -->
+            <g class="muscle-zone" data-muscle-group="Bacak">
+              <path d="M244,142 L264,144 L255,180 L239,176 Z" />
+              <path d="M296,142 L276,144 L285,180 L301,176 Z" />
+              <path d="M239,181 L254,183 L249,210 L238,208 Z" />
+              <path d="M301,181 L286,183 L291,210 L302,208 Z" />
+            </g>
+          </svg>
+          <div class="body-map-legend">
+            <span><i class="bm-dot" style="background:var(--accent);"></i> Seçili</span>
+            <span><i class="bm-dot" style="background:var(--ok);"></i> Bugün yapıldı</span>
+            <span>Kas grubuna dokun</span>
+          </div>
+        </div>
+      </div>
       <div class="chips" id="groupChips"></div>
       <div class="today-banner" id="todayBanner"></div>
       <div class="rest-bar" id="restBar">
@@ -904,6 +1262,16 @@
     <!-- TAB 2: HISTORY -->
     <main id="view-history" class="hidden">
       <div class="streak-bar" id="streakBar"></div>
+      <div class="section-card" id="weeklyAnalysisCard">
+        <div class="section-title">
+          <span>Haftalık Kas Analizi</span>
+          <div class="wa-tabs" id="waTabs">
+            <button type="button" class="wa-tab active" data-wa-period="this">Bu Hafta</button>
+            <button type="button" class="wa-tab" data-wa-period="last">Geçen Hafta</button>
+          </div>
+        </div>
+        <div id="weeklyAnalysisBody"></div>
+      </div>
       <div class="section-card">
         <div class="section-title">Harekete Göre Filtrele</div>
         <select id="historyFilter"></select>
@@ -1101,6 +1469,100 @@
         <button type="button" class="btn btn-full" id="btnAddSetRow" style="margin-bottom:14px;">+ Set Ekle</button>
       </div>
 
+      <div id="cardioModeFields" class="hidden">
+        <div id="cardioWalkFields" class="hidden">
+          <div class="stepper-group">
+            <div class="stepper-label">Hız (km/sa)</div>
+            <div class="stepper">
+              <button type="button" class="step-btn" data-cstep="speed" data-delta="-0.5">−</button>
+              <input id="inpSpeed" type="number" inputmode="decimal" step="0.1" min="0" placeholder="5.5" />
+              <button type="button" class="step-btn" data-cstep="speed" data-delta="0.5">+</button>
+            </div>
+            <div class="quick-kg">
+              <button type="button" data-cstep="speed" data-delta="-1">-1</button>
+              <button type="button" data-cstep="speed" data-delta="-0.2">-0.2</button>
+              <button type="button" data-cstep="speed" data-delta="0.2">+0.2</button>
+              <button type="button" data-cstep="speed" data-delta="1">+1</button>
+            </div>
+          </div>
+
+          <div class="stepper-group">
+            <div class="stepper-label">Eğim (%)</div>
+            <div class="stepper">
+              <button type="button" class="step-btn" data-cstep="incline" data-delta="-1">−</button>
+              <input id="inpIncline" type="number" inputmode="decimal" step="0.5" min="0" placeholder="6" />
+              <button type="button" class="step-btn" data-cstep="incline" data-delta="1">+</button>
+            </div>
+            <div class="quick-kg">
+              <button type="button" data-cstep="incline" data-delta="-2">-2</button>
+              <button type="button" data-cstep="incline" data-delta="-0.5">-0.5</button>
+              <button type="button" data-cstep="incline" data-delta="0.5">+0.5</button>
+              <button type="button" data-cstep="incline" data-delta="2">+2</button>
+            </div>
+          </div>
+
+          <div class="cardio-preview" id="walkDistPreview">
+            <span>Tahmini Mesafe</span>
+            <strong>0.0 km</strong>
+          </div>
+        </div>
+
+        <div id="cardioBikeFields" class="hidden">
+          <div class="stepper-group">
+            <div class="stepper-label">Seviye (Level)</div>
+            <div class="stepper">
+              <button type="button" class="step-btn" data-cstep="level" data-delta="-1">−</button>
+              <input id="inpLevel" type="number" inputmode="numeric" step="1" min="1" placeholder="8" />
+              <button type="button" class="step-btn" data-cstep="level" data-delta="1">+</button>
+            </div>
+            <div class="quick-kg">
+              <button type="button" data-cstep="level" data-delta="-3">-3</button>
+              <button type="button" data-cstep="level" data-delta="-2">-2</button>
+              <button type="button" data-cstep="level" data-delta="2">+2</button>
+              <button type="button" data-cstep="level" data-delta="3">+3</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="cardioHalisahaFields" class="hidden">
+          <div class="stepper-group">
+            <div class="stepper-label">Efor (1 - 10)</div>
+            <div class="effort-grid" id="effortGrid">
+              <button type="button" class="effort-btn" data-effort="1">1</button>
+              <button type="button" class="effort-btn" data-effort="2">2</button>
+              <button type="button" class="effort-btn" data-effort="3">3</button>
+              <button type="button" class="effort-btn" data-effort="4">4</button>
+              <button type="button" class="effort-btn" data-effort="5">5</button>
+              <button type="button" class="effort-btn" data-effort="6">6</button>
+              <button type="button" class="effort-btn" data-effort="7">7</button>
+              <button type="button" class="effort-btn" data-effort="8">8</button>
+              <button type="button" class="effort-btn" data-effort="9">9</button>
+              <button type="button" class="effort-btn" data-effort="10">10</button>
+            </div>
+            <div class="effort-scale">
+              <span>1 • Hafif tempo</span>
+              <span>5 • Orta</span>
+              <span>10 • Full efor</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="stepper-group">
+          <div class="stepper-label">Süre (dk)</div>
+          <div class="stepper">
+            <button type="button" class="step-btn" data-cstep="duration" data-delta="-5">−</button>
+            <input id="inpDuration" type="number" inputmode="numeric" step="1" min="1" placeholder="20" />
+            <button type="button" class="step-btn" data-cstep="duration" data-delta="5">+</button>
+          </div>
+          <div class="quick-kg" id="quickDurationBtns">
+            <button type="button" data-cset-dur="15">15 dk</button>
+            <button type="button" data-cset-dur="20">20 dk</button>
+            <button type="button" data-cset-dur="30">30 dk</button>
+            <button type="button" data-cset-dur="45">45 dk</button>
+          </div>
+        </div>
+      </div>
+
       <div class="stepper-group">
         <div class="stepper-label">Not (isteğe bağlı)</div>
         <input id="inpNote" type="text" placeholder="Örn: son set zorladı, temiz form" />
@@ -1152,7 +1614,15 @@
       "Göğüs",
       "Sırt",
       "Biceps",
-      "Triceps"
+      "Triceps",
+      "Bacak",
+      "Kardiyo"
+    ];
+
+    const DEFAULT_CARDIO_EXERCISES = [
+      { id: "kardiyo-1", group: "Kardiyo", name: "Yürüyüş", cardioType: "walk" },
+      { id: "kardiyo-2", group: "Kardiyo", name: "Bisiklet", cardioType: "bike" },
+      { id: "kardiyo-3", group: "Kardiyo", name: "Halısaha", cardioType: "halisaha" }
     ];
 
     const DEFAULT_EXERCISES = [
@@ -1161,24 +1631,56 @@
       { id: "omuz-2", group: "Omuz", name: "Shoulder Press Machine" },
       { id: "omuz-3", group: "Omuz", name: "Lateral Raises" },
       { id: "omuz-4", group: "Omuz", name: "Pec Deck Arka Omuz" },
+      { id: "omuz-5", group: "Omuz", name: "Cable Lateral Raise" },
+      { id: "omuz-6", group: "Omuz", name: "Dumbbell Front Raise" },
+      { id: "omuz-7", group: "Omuz", name: "Face Pull (Cable)" },
+      { id: "omuz-8", group: "Omuz", name: "Arnold Press (Dumbbell)" },
       // Göğüs
       { id: "gogus-1", group: "Göğüs", name: "Chest Press Machine" },
       { id: "gogus-2", group: "Göğüs", name: "Pec Deck" },
       { id: "gogus-3", group: "Göğüs", name: "Incline Smith Machine" },
+      { id: "gogus-4", group: "Göğüs", name: "Incline Dumbbell Press" },
+      { id: "gogus-5", group: "Göğüs", name: "Flat Dumbbell Press" },
+      { id: "gogus-6", group: "Göğüs", name: "Bench Press (Barbell)" },
+      { id: "gogus-7", group: "Göğüs", name: "Cable Crossover / Fly" },
+      { id: "gogus-8", group: "Göğüs", name: "Dumbbell Fly" },
       // Sırt
       { id: "sirt-1", group: "Sırt", name: "Seated Row Machine" },
       { id: "sirt-2", group: "Sırt", name: "Lat Pulldown" },
       { id: "sirt-3", group: "Sırt", name: "Dumbbell Row" },
+      { id: "sirt-4", group: "Sırt", name: "Seated Cable Row" },
+      { id: "sirt-5", group: "Sırt", name: "Close-Grip Lat Pulldown" },
+      { id: "sirt-6", group: "Sırt", name: "T-Bar Row" },
+      { id: "sirt-7", group: "Sırt", name: "Straight-Arm Cable Pulldown" },
+      { id: "sirt-8", group: "Sırt", name: "Assisted Pull-Up Machine" },
       // Biceps
       { id: "biceps-1", group: "Biceps", name: "Cable Curl" },
       { id: "biceps-2", group: "Biceps", name: "Dumbbell Curl" },
       { id: "biceps-3", group: "Biceps", name: "Hammer Curl" },
       { id: "biceps-4", group: "Biceps", name: "Barbell Curl" },
       { id: "biceps-5", group: "Biceps", name: "Incline Dumbbell Curl" },
+      { id: "biceps-6", group: "Biceps", name: "Preacher Curl Machine" },
+      { id: "biceps-7", group: "Biceps", name: "EZ-Bar Curl" },
+      { id: "biceps-8", group: "Biceps", name: "Concentration Curl (Dumbbell)" },
       // Triceps
       { id: "triceps-1", group: "Triceps", name: "Dumbbell Kickback" },
       { id: "triceps-2", group: "Triceps", name: "Dumbbell Triceps Extension (One Arm)" },
-      { id: "triceps-3", group: "Triceps", name: "Cable Pushdown" }
+      { id: "triceps-3", group: "Triceps", name: "Cable Pushdown" },
+      { id: "triceps-4", group: "Triceps", name: "Rope Pushdown (Cable)" },
+      { id: "triceps-5", group: "Triceps", name: "Overhead Cable Triceps Extension" },
+      { id: "triceps-6", group: "Triceps", name: "Triceps Dip Machine" },
+      { id: "triceps-7", group: "Triceps", name: "Skull Crusher (EZ-Bar / Dumbbell)" },
+      // Bacak
+      { id: "bacak-1", group: "Bacak", name: "Leg Press" },
+      { id: "bacak-2", group: "Bacak", name: "Leg Extension Machine" },
+      { id: "bacak-3", group: "Bacak", name: "Leg Curl Machine" },
+      { id: "bacak-4", group: "Bacak", name: "Smith Machine Squat" },
+      { id: "bacak-5", group: "Bacak", name: "Goblet Squat (Dumbbell)" },
+      { id: "bacak-6", group: "Bacak", name: "Dumbbell Romanian Deadlift (RDL)" },
+      { id: "bacak-7", group: "Bacak", name: "Bulgarian Split Squat (Dumbbell)" },
+      { id: "bacak-8", group: "Bacak", name: "Calf Raise Machine" },
+      // Kardiyo
+      ...DEFAULT_CARDIO_EXERCISES
     ];
 
     let state = loadState();
@@ -1190,6 +1692,8 @@
     let editingLogId = null;
     let modalMode = "simple";
     let draftSetRows = [];
+    let draftEffort = 7;
+    let weeklyAnalysisPeriod = "this";
     let sessionTicker = null;
 
     // Rest timer state (uses Date.now() so iPhone screen lock doesn't drift)
@@ -1342,25 +1846,73 @@
       return { weekDays, monthDays };
     }
 
+    function ensureCardioDefaults(st) {
+      if (!st.migratedCardioV1) {
+        if (!st.groups.includes("Kardiyo")) {
+          st.groups.push("Kardiyo");
+        }
+        for (const ce of DEFAULT_CARDIO_EXERCISES) {
+          if (!st.exercises.some(e => e.id === ce.id)) {
+            st.exercises.push({ ...ce });
+          }
+        }
+        st.migratedCardioV1 = true;
+      }
+      if (!st.migratedExercisesV2) {
+        if (!st.groups.includes("Bacak")) {
+          const kIdx = st.groups.indexOf("Kardiyo");
+          if (kIdx >= 0) st.groups.splice(kIdx, 0, "Bacak");
+          else st.groups.push("Bacak");
+        }
+        for (const de of DEFAULT_EXERCISES) {
+          const exists = st.exercises.some(e =>
+            e.id === de.id ||
+            (e.group === de.group && e.name.toLowerCase() === de.name.toLowerCase())
+          );
+          if (!exists) {
+            st.exercises.push({ ...de });
+          }
+        }
+        st.migratedExercisesV2 = true;
+      }
+      return st;
+    }
+
+    function getCardioType(ex) {
+      if (!ex) return null;
+      if (ex.cardioType) return ex.cardioType;
+      if (ex.group === "Kardiyo") {
+        const n = (ex.name || "").toLowerCase();
+        if (n.includes("yürüyüş") || n.includes("yuruyus") || n.includes("koşu") || n.includes("kosu")) return "walk";
+        if (n.includes("bisiklet")) return "bike";
+        if (n.includes("halı") || n.includes("hali") || n.includes("maç") || n.includes("mac")) return "halisaha";
+        return "halisaha";
+      }
+      return null;
+    }
+
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) {
           return {
             groups: [...DEFAULT_GROUPS],
-            exercises: [...DEFAULT_EXERCISES],
+            exercises: DEFAULT_EXERCISES.map(e => ({ ...e })),
             logs: [],
             sessions: [],
             activeSession: null,
             bodyProfile: { height: null, sex: "male" },
             bodyLogs: [],
-            lastGroup: "Omuz"
+            lastGroup: "Omuz",
+            bodyMapCollapsed: false,
+            migratedCardioV1: true,
+            migratedExercisesV2: true
           };
         }
         const parsed = JSON.parse(raw);
-        return {
+        const st = {
           groups: Array.isArray(parsed.groups) && parsed.groups.length ? parsed.groups : [...DEFAULT_GROUPS],
-          exercises: Array.isArray(parsed.exercises) ? parsed.exercises : [...DEFAULT_EXERCISES],
+          exercises: Array.isArray(parsed.exercises) ? parsed.exercises : DEFAULT_EXERCISES.map(e => ({ ...e })),
           logs: Array.isArray(parsed.logs) ? parsed.logs : [],
           sessions: Array.isArray(parsed.sessions) ? parsed.sessions : [],
           activeSession: parsed.activeSession && parsed.activeSession.id ? parsed.activeSession : null,
@@ -1368,18 +1920,25 @@
             ? { height: Number(parsed.bodyProfile.height) > 0 ? Number(parsed.bodyProfile.height) : null, sex: parsed.bodyProfile.sex === "female" ? "female" : "male" }
             : { height: null, sex: "male" },
           bodyLogs: Array.isArray(parsed.bodyLogs) ? parsed.bodyLogs : [],
-          lastGroup: parsed.lastGroup || "Omuz"
+          lastGroup: parsed.lastGroup || "Omuz",
+          bodyMapCollapsed: Boolean(parsed.bodyMapCollapsed),
+          migratedCardioV1: Boolean(parsed.migratedCardioV1),
+          migratedExercisesV2: Boolean(parsed.migratedExercisesV2)
         };
+        return ensureCardioDefaults(st);
       } catch {
         return {
           groups: [...DEFAULT_GROUPS],
-          exercises: [...DEFAULT_EXERCISES],
+          exercises: DEFAULT_EXERCISES.map(e => ({ ...e })),
           logs: [],
           sessions: [],
           activeSession: null,
           bodyProfile: { height: null, sex: "male" },
           bodyLogs: [],
-          lastGroup: "Omuz"
+          lastGroup: "Omuz",
+          bodyMapCollapsed: false,
+          migratedCardioV1: true,
+          migratedExercisesV2: true
         };
       }
     }
@@ -1431,7 +1990,7 @@
         toast("Antrenman iptal edildi");
         return;
       }
-      const durationMin = Math.max(1, Math.round((Date.now() - ses.startedAt) / 60000));
+      const durationMin = 0;
       const now = new Date();
       const endTime = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
       const groups = [...new Set(sesLogs.map(l => l.group))];
@@ -1453,18 +2012,12 @@
       saveState();
       stopSessionTicker();
       render();
-      toast(`Antrenman bitti! ${durationMin} dk • ${totalSets} set`);
+      toast(`Antrenman bitti! ${totalSets > 0 ? `${totalSets} set` : `${sesLogs.length} kayıt`}`);
     }
 
     function ensureSessionTicker() {
       clearInterval(sessionTicker);
-      if (!state.activeSession) return;
-      sessionTicker = setInterval(() => {
-        const el = document.getElementById("sessionTimerText");
-        if (el && state.activeSession) {
-          el.textContent = fmtElapsed(Date.now() - state.activeSession.startedAt);
-        }
-      }, 1000);
+      sessionTicker = null;
     }
 
     function stopSessionTicker() {
@@ -1553,13 +2106,51 @@
     }
 
     function formatSetsShort(log) {
+      if (log.kind === "cardio") {
+        const dur = `${log.duration || 0} dk`;
+        if (log.cardioType === "walk") {
+          return `${fmtKg(log.speed)} km/sa · %${fmtKg(log.incline)} eğim · ${dur}`;
+        }
+        if (log.cardioType === "bike") {
+          return `Seviye ${log.level ?? "-"} · ${dur}`;
+        }
+        return `Efor ${log.effort ?? "-"}/10 · ${dur}`;
+      }
       if (Array.isArray(log.setsDetail) && log.setsDetail.length) {
         return log.setsDetail.map(s => `${fmtKg(s.weight)}×${s.reps}`).join(" · ");
       }
       return `${fmtKg(log.weight)} kg × ${log.sets}×${log.reps}`;
     }
 
+    function renderBodyMap() {
+      const wrap = document.getElementById("bodyMapWrap");
+      const toggleBtn = document.getElementById("btnToggleBodyMap");
+      const activeLabel = document.getElementById("bodyMapActiveLabel");
+      const collapsed = Boolean(state.bodyMapCollapsed);
+
+      wrap.classList.toggle("hidden", collapsed);
+      toggleBtn.textContent = collapsed ? "Vücudu Göster" : "Gizle";
+      activeLabel.textContent = activeGroup;
+
+      if (collapsed) return;
+
+      // Determine which groups have at least one exercise done today / in active session
+      const doneGroups = new Set();
+      for (const ex of state.exercises) {
+        if (getTodayLogsForEx(ex.id).length > 0) {
+          doneGroups.add(ex.group);
+        }
+      }
+
+      document.querySelectorAll("#bodyMapSvg .muscle-zone").forEach(zone => {
+        const g = zone.dataset.muscleGroup;
+        zone.classList.toggle("active", g === activeGroup);
+        zone.classList.toggle("done-today", doneGroups.has(g));
+      });
+    }
+
     function renderLogView() {
+      renderBodyMap();
       const chips = document.getElementById("groupChips");
       chips.innerHTML = state.groups.map(g => `
         <button class="chip ${g === activeGroup ? "active" : ""}" data-group="${esc(g)}">${esc(g)}</button>
@@ -1571,24 +2162,23 @@
         const uniqueEx = new Set(sesLogs.map(l => l.exerciseId)).size;
         const totalSets = sesLogs.reduce((acc, l) => acc + (Number(l.sets) || 0), 0);
         const totalVol = Math.round(sesLogs.reduce((acc, l) => acc + calcLogVolume(l), 0));
+        const cardioMin = sesLogs.filter(l => l.kind === "cardio").reduce((acc, l) => acc + (Number(l.duration) || 0), 0);
         banner.className = "today-banner active-workout";
         banner.innerHTML = `
           <div class="session-meta">
             <div class="session-live-row">
               <span class="live-dot"></span>
-              <span>Antrenman</span>
-              <span id="sessionTimerText">${fmtElapsed(Date.now() - state.activeSession.startedAt)}</span>
+              <span>Antrenman Aktif</span>
             </div>
-            <div class="session-sub">${uniqueEx} hareket &bull; ${totalSets} set${totalVol > 0 ? ` &bull; ${totalVol.toLocaleString("tr-TR")} kg` : ""}</div>
+            <div class="session-sub">${uniqueEx} hareket${totalSets > 0 ? ` &bull; ${totalSets} set` : ""}${totalVol > 0 ? ` &bull; ${totalVol.toLocaleString("tr-TR")} kg` : ""}${cardioMin > 0 ? ` &bull; ${cardioMin} dk kardiyo` : ""}</div>
           </div>
           <button type="button" class="session-btn finish" id="btnFinishSession">Bitir ✓</button>
         `;
-        ensureSessionTicker();
       } else {
         banner.className = "today-banner";
         const lastSes = state.sessions.length ? state.sessions[state.sessions.length - 1] : null;
         const subText = lastSes
-          ? `Son: ${lastSes.groups.join(" • ")} (${relativeDay(lastSes.date)}, ${lastSes.durationMin} dk)`
+          ? `Son: ${lastSes.groups.join(" • ")} (${relativeDay(lastSes.date)})`
           : "Hazır olduğunda başlat ve hareketleri gir";
         banner.innerHTML = `
           <div class="session-meta">
@@ -1625,7 +2215,9 @@
           </button>
         `;
       }).join("");
-      renderRestBar();
+      const isCardioGroup = activeGroup === "Kardiyo";
+      document.getElementById("restBar").classList.toggle("hidden", isCardioGroup);
+      if (!isCardioGroup) renderRestBar();
     }
 
     function renderSparkline(exId) {
@@ -1639,20 +2231,22 @@
         box.innerHTML = `<div style="font-size:0.78rem;color:var(--muted);margin-top:8px;">Gelişim grafiği için bu harekette en az 2 kayıt gerekir.</div>`;
         return;
       }
+      const isCardio = logs.some(l => l.kind === "cardio");
       const W = 460, H = 96, pad = 16;
-      const weights = logs.map(l => Number(l.weight) || 0);
-      const minW = Math.min(...weights);
-      const maxW = Math.max(...weights);
-      const span = Math.max(maxW - minW, 1);
+      const vals = logs.map(l => isCardio ? (Number(l.duration) || 0) : (Number(l.weight) || 0));
+      const minV = Math.min(...vals);
+      const maxV = Math.max(...vals);
+      const span = Math.max(maxV - minV, 1);
       const xFor = i => pad + (i / (logs.length - 1)) * (W - pad * 2);
-      const yFor = v => pad + (1 - (v - minW) / span) * (H - pad * 2);
-      const path = logs.map((l, i) => `${i === 0 ? "M" : "L"}${xFor(i).toFixed(1)},${yFor(Number(l.weight) || 0).toFixed(1)}`).join(" ");
-      const dots = logs.map((l, i) => `<circle cx="${xFor(i)}" cy="${yFor(Number(l.weight) || 0)}" r="3.5" fill="#38bdf8"></circle>`).join("");
+      const yFor = v => pad + (1 - (v - minV) / span) * (H - pad * 2);
+      const path = vals.map((v, i) => `${i === 0 ? "M" : "L"}${xFor(i).toFixed(1)},${yFor(v).toFixed(1)}`).join(" ");
+      const dots = vals.map((v, i) => `<circle cx="${xFor(i)}" cy="${yFor(v)}" r="3.5" fill="#38bdf8"></circle>`).join("");
+      const unit = isCardio ? "dk" : "kg";
       box.innerHTML = `
         <div class="spark-wrap">
           <div style="display:flex;justify-content:space-between;font-size:0.76rem;color:var(--muted);margin-bottom:4px;">
-            <span>En düşük: ${fmtKg(minW)} kg</span>
-            <strong style="color:var(--accent);">En yüksek: ${fmtKg(maxW)} kg</strong>
+            <span>${isCardio ? "En kısa" : "En düşük"}: ${fmtKg(minV)} ${unit}</span>
+            <strong style="color:var(--accent);">${isCardio ? "En uzun" : "En yüksek"}: ${fmtKg(maxV)} ${unit}</strong>
           </div>
           <svg viewBox="0 0 ${W} ${H}">
             <path d="${path}" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linejoin="round" />
@@ -1662,12 +2256,184 @@
       `;
     }
 
+    // Fractional set volume for compound exercises (synergist muscle = 0.5x set)
+    const SECONDARY_MUSCLES_BY_ID = {
+      // Omuz -> Triceps / Sırt
+      "omuz-1": { Triceps: 0.5 },
+      "omuz-2": { Triceps: 0.5 },
+      "omuz-7": { Sırt: 0.5 },
+      "omuz-8": { Triceps: 0.5 },
+      // Göğüs -> Triceps + Ön Omuz
+      "gogus-1": { Triceps: 0.5, Omuz: 0.5 },
+      "gogus-3": { Triceps: 0.5, Omuz: 0.5 },
+      "gogus-4": { Triceps: 0.5, Omuz: 0.5 },
+      "gogus-5": { Triceps: 0.5, Omuz: 0.5 },
+      "gogus-6": { Triceps: 0.5, Omuz: 0.5 },
+      // Sırt -> Biceps (+ Arka Omuz)
+      "sirt-1": { Biceps: 0.5, Omuz: 0.5 },
+      "sirt-2": { Biceps: 0.5 },
+      "sirt-3": { Biceps: 0.5, Omuz: 0.5 },
+      "sirt-4": { Biceps: 0.5, Omuz: 0.5 },
+      "sirt-5": { Biceps: 0.5 },
+      "sirt-6": { Biceps: 0.5, Omuz: 0.5 },
+      "sirt-8": { Biceps: 0.5 },
+      // Triceps compound
+      "triceps-6": { Göğüs: 0.5, Omuz: 0.5 }
+    };
+
+    function getSecondaryMuscles(log) {
+      if (!log || log.kind === "cardio") return null;
+      if (SECONDARY_MUSCLES_BY_ID[log.exerciseId]) return SECONDARY_MUSCLES_BY_ID[log.exerciseId];
+      // Smart fallback for custom user-added exercises
+      const name = (log.exerciseName || "").toLowerCase();
+      const g = log.group;
+      if (g === "Göğüs" && (name.includes("press") || name.includes("bench") || name.includes("dip") || name.includes("şınav") || name.includes("sinav"))) {
+        return { Triceps: 0.5, Omuz: 0.5 };
+      }
+      if (g === "Omuz" && name.includes("press")) {
+        return { Triceps: 0.5 };
+      }
+      if (g === "Sırt" && (name.includes("row") || name.includes("pulldown") || name.includes("pull-up") || name.includes("pullup") || name.includes("barfiks") || name.includes("chin"))) {
+        if (name.includes("straight-arm") || name.includes("straight arm")) return null;
+        return name.includes("row") ? { Biceps: 0.5, Omuz: 0.5 } : { Biceps: 0.5 };
+      }
+      if (g === "Triceps" && name.includes("dip")) {
+        return { Göğüs: 0.5, Omuz: 0.5 };
+      }
+      return null;
+    }
+
+    function getWeekRange(period) {
+      const now = new Date();
+      const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const dow = (todayMidnight.getDay() + 6) % 7; // Monday = 0
+      const start = new Date(todayMidnight);
+      start.setDate(todayMidnight.getDate() - dow - (period === "last" ? 7 : 0));
+      const end = new Date(start);
+      end.setDate(start.getDate() + 6);
+      return { start, end };
+    }
+
+    function renderWeeklyAnalysis() {
+      document.querySelectorAll("#waTabs .wa-tab").forEach(b => {
+        b.classList.toggle("active", b.dataset.waPeriod === weeklyAnalysisPeriod);
+      });
+
+      const { start, end } = getWeekRange(weeklyAnalysisPeriod);
+      const periodLogs = state.logs.filter(l => {
+        if (!l.date) return false;
+        const [y, m, d] = l.date.split("-").map(Number);
+        const dt = new Date(y, m - 1, d);
+        return dt >= start && dt <= end;
+      });
+
+      const muscleGroups = state.groups.filter(g => g !== "Kardiyo");
+      const directByGroup = {};
+      const indirectByGroup = {};
+      for (const g of muscleGroups) {
+        directByGroup[g] = 0;
+        indirectByGroup[g] = 0;
+      }
+
+      let cardioSessions = 0;
+      let cardioMin = 0;
+
+      for (const l of periodLogs) {
+        if (l.kind === "cardio" || l.group === "Kardiyo") {
+          cardioSessions++;
+          cardioMin += Number(l.duration) || 0;
+        } else {
+          const s = Number(l.sets) || 0;
+          if (directByGroup[l.group] === undefined) {
+            directByGroup[l.group] = 0;
+            indirectByGroup[l.group] = 0;
+          }
+          directByGroup[l.group] += s;
+          const sec = getSecondaryMuscles(l);
+          if (sec && s > 0) {
+            for (const [secGroup, mult] of Object.entries(sec)) {
+              if (indirectByGroup[secGroup] !== undefined) {
+                indirectByGroup[secGroup] = Math.round((indirectByGroup[secGroup] + s * mult) * 10) / 10;
+              }
+            }
+          }
+        }
+      }
+
+      const body = document.getElementById("weeklyAnalysisBody");
+      const labelPrefix = weeklyAnalysisPeriod === "last" ? "Geçen hafta" : "Bu hafta";
+
+      if (!periodLogs.length) {
+        body.innerHTML = `<div class="wa-summary" style="margin-bottom:0;">${labelPrefix} henüz antrenman kaydı yok. Kayıt girdikçe eksik ve az çalışılan kasların burada otomatik özetlenecek.</div>`;
+        return;
+      }
+
+      const missed = [];
+      const low = [];
+      const good = [];
+      const targetSets = 6; // >= 6 effective sets/week = balanced, 1-5.5 = low, 0 = missed
+
+      const rowsHtml = Object.keys(directByGroup).map(g => {
+        const direct = directByGroup[g];
+        const indirect = indirectByGroup[g] || 0;
+        const total = Math.round((direct + indirect) * 10) / 10;
+        let cls = "good";
+        let statusText = `${fmtKg(total)} set ✓`;
+        if (total === 0) {
+          cls = "none";
+          statusText = "Çalışılmadı";
+          missed.push(g);
+        } else if (total < targetSets) {
+          cls = "low";
+          statusText = `${fmtKg(total)} set (az)`;
+          low.push(`${g} (${fmtKg(total)} set)`);
+        } else {
+          good.push(g);
+        }
+        const pct = Math.min(100, Math.round((total / 10) * 100));
+        const indNote = indirect > 0
+          ? `<span class="wa-sub-ind">${fmtKg(direct)} + ${fmtKg(indirect)} dolaylı</span>`
+          : "";
+        return `
+          <div class="wa-row">
+            <div class="wa-name">${esc(g)}${indNote}</div>
+            <div class="wa-bar-track">
+              <div class="wa-bar-fill ${cls}" style="width:${total === 0 ? 0 : Math.max(12, pct)}%;"></div>
+            </div>
+            <div class="wa-stat ${cls}">${statusText}</div>
+          </div>
+        `;
+      }).join("");
+
+      const notes = [];
+      if (missed.length) {
+        notes.push(`<strong>Hiç çalışılmayan:</strong> ${esc(missed.join(", "))}`);
+      }
+      if (low.length) {
+        notes.push(`<strong>Az kalan (&lt;${targetSets} set):</strong> ${esc(low.join(", "))}`);
+      }
+      const summaryHtml = notes.length
+        ? `${labelPrefix} özeti — ${notes.join(" &bull; ")}.`
+        : `Harika denge! ${labelPrefix} tüm kas gruplarını yeterli hacimde çalıştırdın.`;
+
+      body.innerHTML = `
+        <div class="wa-summary">${summaryHtml}</div>
+        <div class="wa-rows">${rowsHtml}</div>
+        <div class="wa-cardio-foot">
+          <span>${labelPrefix} Kardiyo</span>
+          <strong>${cardioSessions > 0 ? `${cardioSessions} seans • ${cardioMin} dk` : "Yapılmadı"}</strong>
+        </div>
+        <div class="wa-footnote">Bileşik hareketler yardımcı kaslara <strong>0.5 set</strong> sayılır (ör. Chest/Bench Press → +0.5 Triceps &amp; Omuz, Row/Pulldown → +0.5 Biceps).</div>
+      `;
+    }
+
     function renderHistoryView() {
       const { weekDays, monthDays } = getWeekAndMonthCounts();
       document.getElementById("streakBar").innerHTML = `
         <div class="streak-pill"><span>Bu hafta</span><strong>${weekDays} antrenman</strong></div>
         <div class="streak-pill"><span>Bu ay</span><strong>${monthDays} gün</strong></div>
       `;
+      renderWeeklyAnalysis();
 
       const sel = document.getElementById("historyFilter");
       const prevVal = sel.value || "all";
@@ -1729,7 +2495,7 @@
             const groups = ses ? ses.groups : [...new Set(entries.map(e => e.group))];
             const totalSets = entries.reduce((a, x) => a + (Number(x.sets) || 0), 0);
             const totalVol = Math.round(entries.reduce((a, x) => a + calcLogVolume(x), 0));
-            const durText = ses ? `${ses.durationMin} dk` : (isLive ? "Devam ediyor" : "");
+            const durText = isLive ? "Devam ediyor" : "";
             const date = ses ? ses.date : entries[0].date;
 
             cards.push(`
@@ -1741,7 +2507,7 @@
                 <div class="session-summary-pills">
                   ${durText ? `<span class="sum-pill">${esc(durText)}</span>` : ""}
                   <span class="sum-pill">${entries.length} hareket</span>
-                  <span class="sum-pill">${totalSets} set</span>
+                  ${totalSets > 0 ? `<span class="sum-pill">${totalSets} set</span>` : ""}
                   ${totalVol > 0 ? `<span class="sum-pill">${totalVol.toLocaleString("tr-TR")} kg hacim</span>` : ""}
                 </div>
                 ${entries.map(item => renderHistoryLogRow(item, prIds)).join("")}
@@ -1792,6 +2558,30 @@
     }
 
     function renderHistoryLogRow(l, prIds) {
+      if (l.kind === "cardio") {
+        let detailText = "";
+        if (l.cardioType === "walk") {
+          const dist = ((Number(l.speed) || 0) * (Number(l.duration) || 0)) / 60;
+          detailText = `${fmtKg(l.speed)} km/sa · %${fmtKg(l.incline)} eğim${dist > 0 ? ` · ${dist.toFixed(1)} km` : ""}`;
+        } else if (l.cardioType === "bike") {
+          detailText = `Seviye ${l.level ?? "-"}`;
+        } else {
+          detailText = `Efor ${l.effort ?? "-"}/10`;
+        }
+        return `
+          <div class="log-row">
+            <div class="log-main">
+              <div class="log-name">${esc(l.exerciseName)}</div>
+              <div class="log-meta">${esc(l.group)}${l.time ? ` &bull; ${esc(l.time)}` : ""}${l.note ? ` &bull; ${esc(l.note)}` : ""}</div>
+            </div>
+            <div class="log-stats">
+              <strong>${l.duration || 0} dk</strong>
+              <span>${esc(detailText)}</span>
+            </div>
+            <button class="btn-icon del" data-del-log="${esc(l.id)}" aria-label="Sil">&times;</button>
+          </div>
+        `;
+      }
       const hasDetail = Array.isArray(l.setsDetail) && l.setsDetail.length > 0;
       const subText = hasDetail
         ? l.setsDetail.map(s => `${fmtKg(s.weight)}×${s.reps}`).join(" · ")
@@ -2037,6 +2827,23 @@
       updateSetVolume();
     }
 
+    function updateWalkDistancePreview() {
+      const speed = Number(document.getElementById("inpSpeed").value) || 0;
+      const dur = Number(document.getElementById("inpDuration").value) || 0;
+      const km = (speed * dur) / 60;
+      document.getElementById("walkDistPreview").innerHTML = `
+        <span>Tahmini Mesafe</span>
+        <strong>${km > 0 ? `${km.toFixed(2)} km` : "—"}</strong>
+      `;
+    }
+
+    function setEffortValue(val) {
+      draftEffort = Math.max(1, Math.min(10, Math.round(Number(val) || 7)));
+      document.querySelectorAll("#effortGrid .effort-btn").forEach(b => {
+        b.classList.toggle("active", Number(b.dataset.effort) === draftEffort);
+      });
+    }
+
     function openLogModal(exId, forceNew = false) {
       const ex = state.exercises.find(e => e.id === exId);
       if (!ex) return;
@@ -2044,6 +2851,7 @@
       const todayLogs = getTodayLogsForEx(ex.id);
       const todayLatest = (!forceNew && todayLogs.length) ? todayLogs[todayLogs.length - 1] : null;
       const refLog = todayLatest || getLastLog(ex.id);
+      const cardioType = getCardioType(ex);
 
       editingLogId = todayLatest ? todayLatest.id : null;
       document.getElementById("modalTitle").textContent = ex.name;
@@ -2055,18 +2863,62 @@
 
       document.getElementById("btnSwitchToNew").classList.toggle("hidden", !todayLatest);
       document.getElementById("btnSaveLog").textContent = todayLatest ? "Güncelle" : "Kaydet";
-
-      document.getElementById("inpWeight").value = refLog ? fmtKg(refLog.weight) : "";
-      document.getElementById("inpSets").value = refLog ? refLog.sets : 3;
-      document.getElementById("inpReps").value = refLog ? refLog.reps : 12;
       document.getElementById("inpNote").value = todayLatest ? (todayLatest.note || "") : "";
 
-      if (refLog && Array.isArray(refLog.setsDetail) && refLog.setsDetail.length) {
-        draftSetRows = refLog.setsDetail.map(s => ({ weight: Number(s.weight) || 0, reps: Number(s.reps) || 1 }));
-        setModalMode("per-set");
+      const modeSwitchEl = document.querySelector(".mode-switch");
+      if (cardioType) {
+        modalMode = "cardio";
+        modeSwitchEl.classList.add("hidden");
+        document.getElementById("simpleModeFields").classList.add("hidden");
+        document.getElementById("perSetModeFields").classList.add("hidden");
+        document.getElementById("cardioModeFields").classList.remove("hidden");
+        document.getElementById("cardioWalkFields").classList.toggle("hidden", cardioType !== "walk");
+        document.getElementById("cardioBikeFields").classList.toggle("hidden", cardioType !== "bike");
+        document.getElementById("cardioHalisahaFields").classList.toggle("hidden", cardioType !== "halisaha");
+
+        const quickDur = document.getElementById("quickDurationBtns");
+        if (cardioType === "halisaha") {
+          quickDur.innerHTML = `
+            <button type="button" data-cset-dur="45">45 dk</button>
+            <button type="button" data-cset-dur="60">60 dk</button>
+            <button type="button" data-cset-dur="75">75 dk</button>
+            <button type="button" data-cset-dur="90">90 dk</button>
+          `;
+        } else {
+          quickDur.innerHTML = `
+            <button type="button" data-cset-dur="15">15 dk</button>
+            <button type="button" data-cset-dur="20">20 dk</button>
+            <button type="button" data-cset-dur="30">30 dk</button>
+            <button type="button" data-cset-dur="45">45 dk</button>
+          `;
+        }
+
+        if (cardioType === "walk") {
+          document.getElementById("inpSpeed").value = refLog?.speed != null ? fmtKg(refLog.speed) : "5.5";
+          document.getElementById("inpIncline").value = refLog?.incline != null ? fmtKg(refLog.incline) : "6";
+          document.getElementById("inpDuration").value = refLog?.duration || 20;
+          updateWalkDistancePreview();
+        } else if (cardioType === "bike") {
+          document.getElementById("inpLevel").value = refLog?.level || 8;
+          document.getElementById("inpDuration").value = refLog?.duration || 20;
+        } else {
+          setEffortValue(refLog?.effort || 7);
+          document.getElementById("inpDuration").value = refLog?.duration || 60;
+        }
       } else {
-        draftSetRows = [];
-        setModalMode("simple");
+        modeSwitchEl.classList.remove("hidden");
+        document.getElementById("cardioModeFields").classList.add("hidden");
+        document.getElementById("inpWeight").value = refLog ? fmtKg(refLog.weight) : "";
+        document.getElementById("inpSets").value = refLog ? refLog.sets : 3;
+        document.getElementById("inpReps").value = refLog ? refLog.reps : 12;
+
+        if (refLog && Array.isArray(refLog.setsDetail) && refLog.setsDetail.length) {
+          draftSetRows = refLog.setsDetail.map(s => ({ weight: Number(s.weight) || 0, reps: Number(s.reps) || 1 }));
+          setModalMode("per-set");
+        } else {
+          draftSetRows = [];
+          setModalMode("simple");
+        }
       }
       document.getElementById("logModal").classList.remove("hidden");
     }
@@ -2083,6 +2935,25 @@
         currentNav = btn.dataset.nav;
         render();
       });
+    });
+
+    document.getElementById("btnToggleBodyMap").addEventListener("click", () => {
+      state.bodyMapCollapsed = !state.bodyMapCollapsed;
+      saveState();
+      renderBodyMap();
+    });
+
+    document.getElementById("bodyMapSvg").addEventListener("click", e => {
+      const zone = e.target.closest("[data-muscle-group]");
+      if (!zone) return;
+      const group = zone.dataset.muscleGroup;
+      if (!state.groups.includes(group)) {
+        return toast(`"${group}" bölgesi listende yok (Hareketler sekmesinden ekleyebilirsin)`);
+      }
+      activeGroup = group;
+      state.lastGroup = activeGroup;
+      saveState();
+      renderLogView();
     });
 
     document.getElementById("groupChips").addEventListener("click", e => {
@@ -2157,6 +3028,36 @@
     });
 
     document.getElementById("logModal").addEventListener("click", e => {
+      const effBtn = e.target.closest("[data-effort]");
+      if (effBtn) {
+        setEffortValue(Number(effBtn.dataset.effort));
+        return;
+      }
+      const csetDur = e.target.closest("[data-cset-dur]");
+      if (csetDur) {
+        document.getElementById("inpDuration").value = Number(csetDur.dataset.csetDur);
+        updateWalkDistancePreview();
+        return;
+      }
+      const cbtn = e.target.closest("[data-cstep]");
+      if (cbtn) {
+        const field = cbtn.dataset.cstep;
+        const delta = Number(cbtn.dataset.delta);
+        const idMap = { speed: "inpSpeed", incline: "inpIncline", level: "inpLevel", duration: "inpDuration" };
+        const inp = document.getElementById(idMap[field]);
+        const cur = Number(inp.value) || 0;
+        let next;
+        if (field === "speed" || field === "incline") {
+          next = Math.max(0, Math.round((cur + delta) * 10) / 10);
+          inp.value = fmtKg(next);
+          updateWalkDistancePreview();
+        } else {
+          next = Math.max(1, Math.round(cur + delta));
+          inp.value = next;
+          if (field === "duration") updateWalkDistancePreview();
+        }
+        return;
+      }
       const btn = e.target.closest("[data-step]");
       if (!btn) return;
       const field = btn.dataset.step;
@@ -2170,12 +3071,63 @@
       inp.value = field === "weight" ? fmtKg(next) : next;
     });
 
+    ["inpSpeed", "inpDuration"].forEach(id => {
+      document.getElementById(id).addEventListener("input", updateWalkDistancePreview);
+    });
+
     document.getElementById("btnSaveLog").addEventListener("click", () => {
       const ex = state.exercises.find(e => e.id === editingExerciseId);
       if (!ex) return;
       const note = document.getElementById("inpNote").value.trim();
       const now = new Date();
       const time = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+
+      const cardioType = getCardioType(ex);
+      if (cardioType) {
+        const duration = Math.max(1, Math.round(Number(document.getElementById("inpDuration").value) || 1));
+        const cardioFields = { kind: "cardio", cardioType, duration };
+        if (cardioType === "walk") {
+          cardioFields.speed = Math.max(0, Math.round((Number(document.getElementById("inpSpeed").value) || 0) * 10) / 10);
+          cardioFields.incline = Math.max(0, Math.round((Number(document.getElementById("inpIncline").value) || 0) * 10) / 10);
+        } else if (cardioType === "bike") {
+          cardioFields.level = Math.max(1, Math.round(Number(document.getElementById("inpLevel").value) || 1));
+        } else {
+          cardioFields.effort = draftEffort;
+        }
+
+        let msg;
+        if (editingLogId) {
+          const target = state.logs.find(l => l.id === editingLogId);
+          if (target) {
+            target.time = time;
+            target.note = note;
+            Object.assign(target, cardioFields);
+          }
+          msg = "Kardiyo kaydı güncellendi ✓";
+        } else {
+          const entry = {
+            id: uid(),
+            ...(state.activeSession ? { sessionId: state.activeSession.id } : {}),
+            date: todayISO(),
+            time,
+            group: ex.group,
+            exerciseId: ex.id,
+            exerciseName: ex.name,
+            weight: 0,
+            sets: 0,
+            reps: 0,
+            note,
+            ...cardioFields
+          };
+          state.logs.push(entry);
+          msg = `Kaydedildi: ${formatSetsShort(entry)}`;
+        }
+        saveState();
+        closeLogModal();
+        renderLogView();
+        toast(msg);
+        return;
+      }
 
       let weight, sets, reps, setsDetail = null, msg;
       if (modalMode === "per-set") {
@@ -2241,6 +3193,13 @@
       closeLogModal();
       renderLogView();
       toast(msg);
+    });
+
+    document.getElementById("waTabs").addEventListener("click", e => {
+      const btn = e.target.closest("[data-wa-period]");
+      if (!btn) return;
+      weeklyAnalysisPeriod = btn.dataset.waPeriod;
+      renderWeeklyAnalysis();
     });
 
     document.getElementById("historyFilter").addEventListener("change", () => {
@@ -2329,7 +3288,7 @@
           if (!Array.isArray(parsed.logs) || !Array.isArray(parsed.exercises)) {
             throw new Error("Geçersiz yedek dosyası");
           }
-          state = {
+          state = ensureCardioDefaults({
             groups: Array.isArray(parsed.groups) && parsed.groups.length ? parsed.groups : [...DEFAULT_GROUPS],
             exercises: parsed.exercises,
             logs: parsed.logs,
@@ -2337,8 +3296,9 @@
             activeSession: parsed.activeSession || null,
             bodyProfile: parsed.bodyProfile || { height: null, sex: "male" },
             bodyLogs: Array.isArray(parsed.bodyLogs) ? parsed.bodyLogs : [],
-            lastGroup: parsed.lastGroup || DEFAULT_GROUPS[0]
-          };
+            lastGroup: parsed.lastGroup || DEFAULT_GROUPS[0],
+            migratedCardioV1: Boolean(parsed.migratedCardioV1)
+          });
           if (!state.groups.includes(activeGroup)) activeGroup = state.groups[0];
           saveState();
           render();
@@ -2354,10 +3314,12 @@
     document.getElementById("btnExportCsv").addEventListener("click", () => {
       const rows = [["Tarih", "Saat", "Bölge", "Hareket", "Ağırlık / Max (kg)", "Set", "Tekrar / Ort.", "Set Detayı", "Not"]];
       for (const l of state.logs) {
-        const detail = Array.isArray(l.setsDetail) && l.setsDetail.length
-          ? l.setsDetail.map(s => `${fmtKg(s.weight)}x${s.reps}`).join(" | ")
-          : "";
-        rows.push([l.date, l.time || "", l.group, l.exerciseName, l.weight, l.sets, l.reps, detail, l.note || ""]);
+        const detail = l.kind === "cardio"
+          ? formatSetsShort(l)
+          : (Array.isArray(l.setsDetail) && l.setsDetail.length
+            ? l.setsDetail.map(s => `${fmtKg(s.weight)}x${s.reps}`).join(" | ")
+            : "");
+        rows.push([l.date, l.time || "", l.group, l.exerciseName, l.kind === "cardio" ? "" : l.weight, l.kind === "cardio" ? "" : l.sets, l.kind === "cardio" ? "" : l.reps, detail, l.note || ""]);
       }
       const csv = "\uFEFF" + rows.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(";")).join("\n");
       const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
