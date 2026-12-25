@@ -56,10 +56,10 @@
 
     header {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
 
     .brand {
@@ -67,19 +67,30 @@
       flex-direction: column;
     }
 
+    .brand-eyebrow {
+      font-size: 0.66rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      margin-bottom: 2px;
+    }
+
     .brand h1 {
       margin: 0;
-      font-size: 1.5rem;
-      letter-spacing: 0.04em;
+      font-size: 1.95rem;
+      letter-spacing: -0.01em;
       font-weight: 900;
+      line-height: 1.02;
       text-transform: uppercase;
     }
 
     .brand span {
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       color: var(--muted);
-      margin-top: 2px;
-      letter-spacing: 0.06em;
+      margin-top: 4px;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     }
@@ -211,7 +222,13 @@
     .exercise-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 0;
+      background: rgba(15, 17, 23, 0.94);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 6px 14px;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
     }
 
     .ex-card {
@@ -221,47 +238,47 @@
       gap: 12px;
       width: 100%;
       text-align: left;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 15px 15px;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 0;
+      padding: 14px 2px;
       color: var(--text);
       cursor: pointer;
       touch-action: manipulation;
-      transition: transform 0.07s ease, border-color 0.12s ease;
+      transition: opacity 0.1s ease;
     }
-    .ex-card:active {
-      transform: scale(0.985);
-      border-color: var(--accent);
-    }
-    .ex-card.done-today {
-      border-color: rgba(34, 197, 94, 0.45);
-    }
+    .ex-card:last-child { border-bottom: none; }
+    .ex-card:active { opacity: 0.72; }
+    .ex-card.done-today .ex-name { color: #ffffff; }
 
     .ex-info { min-width: 0; flex: 1; }
     .ex-name {
-      font-size: 1rem;
+      font-size: 0.96rem;
       font-weight: 700;
       line-height: 1.25;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
     .ex-last {
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       color: var(--muted);
+      font-variant-numeric: tabular-nums;
     }
-    .ex-last strong { color: #cbd5e1; font-weight: 600; }
+    .ex-last strong { color: #d5dce8; font-weight: 700; }
 
     .ex-badge {
       flex: 0 0 auto;
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 7px 11px;
-      border-radius: 10px;
-      background: var(--accent-soft);
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
       color: var(--accent);
     }
     .ex-card.done-today .ex-badge {
       background: var(--ok-soft);
+      border-color: rgba(52, 211, 153, 0.35);
       color: var(--ok);
     }
 
@@ -933,26 +950,28 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Interactive Male Body Muscle Map — Full-Stage Obsidian */
+    /* Interactive Male Body Muscle Map — Full-Bleed Obsidian Stage (Flow Mockup) */
     .body-map-card {
-      background: radial-gradient(ellipse at 50% 40%, #141923 0%, #090b10 68%, #050507 100%);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 12px 12px 12px;
-      margin-bottom: 12px;
+      position: relative;
+      background: radial-gradient(ellipse at 50% 42%, rgba(255,255,255,0.06) 0%, rgba(12,15,22,0.5) 48%, rgba(5,5,7,0) 76%);
+      border: none;
+      border-radius: 0;
+      padding: 0 0 8px;
+      margin: 0 -14px 8px;
     }
     .body-map-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 6px;
+      padding: 0 14px;
+      margin-bottom: 2px;
     }
     .body-map-title {
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       font-weight: 800;
       color: var(--muted);
-      letter-spacing: 0.08em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       display: flex;
@@ -965,19 +984,19 @@
       border: 1px solid var(--accent);
       border-radius: 999px;
       padding: 2px 10px;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 900;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
       text-transform: uppercase;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.04em;
     }
     .body-map-toggle {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
       color: var(--muted);
       border-radius: 999px;
       padding: 4px 10px;
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 700;
       cursor: pointer;
       touch-action: manipulation;
@@ -989,44 +1008,68 @@
     }
     .body-map-svg {
       width: 100%;
-      max-width: 310px;
-      max-height: 360px;
+      max-width: 390px;
+      max-height: 430px;
       height: auto;
       display: block;
       margin: 0 auto;
-      border-radius: 14px;
       background: transparent;
       user-select: none;
       -webkit-user-select: none;
       touch-action: pan-y;
+    }
+    .hud-pin {
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .hud-pin rect {
+      fill: rgba(10, 12, 16, 0.86);
+      stroke: rgba(212, 255, 0, 0.55);
+      stroke-width: 1.1;
+    }
+    .hud-pin text {
+      fill: #f4f6fa;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .hud-pin line {
+      stroke: rgba(212, 255, 0, 0.7);
+      stroke-width: 1;
+    }
+    .hud-pin circle {
+      fill: #d4ff00;
     }
     .bm-orbit-bar {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      margin-top: 4px;
+      margin-top: 6px;
+      padding: 0 14px;
       width: 100%;
     }
     .bm-orbit-pill {
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.04);
+      flex: 1;
+      max-width: 140px;
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      background: rgba(18, 20, 27, 0.9);
       color: var(--muted);
       border-radius: 999px;
-      padding: 5px 12px;
-      font-size: 0.72rem;
+      padding: 8px 12px;
+      font-size: 0.74rem;
       font-weight: 800;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
       cursor: pointer;
       touch-action: manipulation;
     }
     .bm-orbit-pill.active {
       background: var(--accent-soft);
-      border-color: rgba(212, 255, 0, 0.55);
+      border-color: rgba(212, 255, 0, 0.6);
       color: var(--accent);
     }
     .bm-orbit-pill.cardio-pill {
-      border-color: rgba(255, 255, 255, 0.14);
       color: var(--text);
     }
     .bm-orbit-pill.cardio-pill.active {
@@ -1116,13 +1159,15 @@
     }
     .body-zoom-svg {
       width: 100%;
-      max-width: 265px;
-      max-height: 245px;
+      max-width: 100%;
+      max-height: 310px;
       height: auto;
       display: block;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: #0d1016;
+      border-radius: 0;
+      border: none;
+      background: #080a0f;
+      mask-image: linear-gradient(to bottom, #000 76%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, #000 76%, transparent 100%);
       user-select: none;
       -webkit-user-select: none;
     }
@@ -1169,65 +1214,66 @@
       touch-action: manipulation;
     }
 
-    /* Tactile Precision Weight Dial Ruler */
+    /* Tactile Sculptural Cylindrical Weight Drum (Flow Mockup Screen 3) */
     .dial-wrap {
       position: relative;
-      background: linear-gradient(180deg, #0a0c10 0%, #12151d 50%, #0a0c10 100%);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 8px 0 6px;
-      margin-bottom: 8px;
+      background: linear-gradient(90deg, #06070a 0%, #171b24 32%, #1d222d 50%, #171b24 68%, #06070a 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      padding: 10px 0 8px;
+      margin-bottom: 10px;
       overflow: hidden;
       cursor: ew-resize;
       touch-action: none;
       user-select: none;
       -webkit-user-select: none;
+      box-shadow: inset 0 8px 18px rgba(0,0,0,0.6), inset 0 -8px 18px rgba(0,0,0,0.6);
     }
     .dial-ticks {
-      height: 26px;
+      height: 32px;
       background-image:
-        repeating-linear-gradient(90deg, rgba(255,255,255,0.45) 0 1.5px, transparent 1.5px 40px),
-        repeating-linear-gradient(90deg, rgba(255,255,255,0.18) 0 1px, transparent 1px 8px);
-      background-position: 0 0, 0 8px;
-      background-size: 40px 24px, 8px 16px;
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.55) 0 1.5px, transparent 1.5px 40px),
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.2) 0 1px, transparent 1px 8px);
+      background-position: 0 0, 0 10px;
+      background-size: 40px 28px, 8px 18px;
       background-repeat: repeat-x;
-      opacity: 0.9;
+      opacity: 0.92;
     }
     .dial-needle {
       position: absolute;
       left: 50%;
-      top: 4px;
-      bottom: 4px;
-      width: 2.5px;
+      top: 6px;
+      bottom: 6px;
+      width: 3px;
       transform: translateX(-50%);
       background: var(--accent);
-      border-radius: 2px;
-      box-shadow: 0 0 10px rgba(212, 255, 0, 0.8);
+      border-radius: 3px;
+      box-shadow: 0 0 12px rgba(212, 255, 0, 0.95);
       pointer-events: none;
     }
     .dial-hint {
       text-align: center;
-      font-size: 0.65rem;
+      font-size: 0.64rem;
       color: var(--muted);
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      margin-top: 2px;
+      margin-top: 3px;
     }
 
-    /* Weekly Analysis Mini Body Heatmap */
+    /* Weekly Analysis Full-Bleed Body Heatmap (Flow Mockup Screen 4) */
     .wa-heatmap-wrap {
       display: flex;
       justify-content: center;
-      margin-bottom: 10px;
-      background: #07080c;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 8px 6px 4px;
+      margin-bottom: 12px;
+      background: radial-gradient(ellipse at 50% 45%, rgba(255,255,255,0.05) 0%, transparent 72%);
+      border: none;
+      border-radius: 0;
+      padding: 4px 0 2px;
     }
     .wa-heatmap-svg {
       width: 100%;
-      max-width: 280px;
+      max-width: 300px;
       height: auto;
       display: block;
     }
@@ -1235,9 +1281,9 @@
       stroke-width: 1.8;
       stroke-linejoin: round;
     }
-    .hm-zone.hm-none path { fill: rgba(255, 77, 77, 0.42); stroke: #ff4d4d; }
-    .hm-zone.hm-low path  { fill: rgba(245, 158, 11, 0.45); stroke: #f59e0b; }
-    .hm-zone.hm-good path { fill: rgba(212, 255, 0, 0.44); stroke: #d4ff00; }
+    .hm-zone.hm-none path { fill: rgba(255, 77, 77, 0.45); stroke: #ff4d4d; }
+    .hm-zone.hm-low path  { fill: rgba(245, 158, 11, 0.48); stroke: #f59e0b; }
+    .hm-zone.hm-good path { fill: rgba(212, 255, 0, 0.48); stroke: #d4ff00; }
     .sub-pills {
       display: flex;
       flex-wrap: wrap;
@@ -1436,7 +1482,8 @@
   <div class="app">
     <header>
       <div class="brand">
-        <h1>Gym Log</h1>
+        <div class="brand-eyebrow">GYM LOG</div>
+        <h1 id="pageTitle">KAYDET</h1>
         <span id="todayDateLabel"></span>
       </div>
       <div class="offline-pill" id="offlinePill">Hazırlanıyor…</div>
@@ -1460,11 +1507,47 @@
             <div class="body-full-layer" id="bodyFullLayer">
               <svg class="body-map-svg" id="bodyMapSvg" viewBox="150 14 312 544" role="img" aria-label="İnteraktif 360 derece kas grubu seçici">
                 <image href="./body-map.jpg" x="0" y="0" width="1000" height="562.5" preserveAspectRatio="xMidYMid meet" />
-                <!-- Orbital 360° ring at feet (Front & Back) -->
-                <ellipse cx="306" cy="524" rx="108" ry="16" fill="none" stroke="rgba(212,255,0,0.32)" stroke-width="1.5" stroke-dasharray="6 5" pointer-events="none" />
-                <text x="306" y="548" fill="#8b93a6" font-size="12" font-weight="800" letter-spacing="1.5" text-anchor="middle" pointer-events="none">0° · ÖN — KAYDIRARAK ÇEVİR</text>
-                <ellipse cx="694" cy="524" rx="108" ry="16" fill="none" stroke="rgba(212,255,0,0.32)" stroke-width="1.5" stroke-dasharray="6 5" pointer-events="none" />
-                <text x="694" y="548" fill="#8b93a6" font-size="12" font-weight="800" letter-spacing="1.5" text-anchor="middle" pointer-events="none">180° · ARKA — KAYDIRARAK ÇEVİR</text>
+                <!-- Orbital 360° concentric ring at feet (Front & Back) -->
+                <ellipse cx="306" cy="524" rx="118" ry="18" fill="none" stroke="rgba(212,255,0,0.34)" stroke-width="1.4" stroke-dasharray="5 5" pointer-events="none" />
+                <ellipse cx="306" cy="524" rx="84" ry="11" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1" pointer-events="none" />
+                <text x="306" y="550" fill="#8b93a6" font-size="11" font-weight="800" letter-spacing="1.6" text-anchor="middle" pointer-events="none">0° · ÖN — KAYDIRARAK ÇEVİR</text>
+                <ellipse cx="694" cy="524" rx="118" ry="18" fill="none" stroke="rgba(212,255,0,0.34)" stroke-width="1.4" stroke-dasharray="5 5" pointer-events="none" />
+                <ellipse cx="694" cy="524" rx="84" ry="11" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1" pointer-events="none" />
+                <text x="694" y="550" fill="#8b93a6" font-size="11" font-weight="800" letter-spacing="1.6" text-anchor="middle" pointer-events="none">180° · ARKA — KAYDIRARAK ÇEVİR</text>
+
+                <!-- Architectural HUD Callout Pins (Front) -->
+                <g class="hud-pin" data-muscle-group="Göğüs">
+                  <line x1="278" y1="150" x2="226" y2="104" />
+                  <circle cx="278" cy="150" r="3.5" />
+                  <rect x="154" y="90" width="76" height="22" rx="11" />
+                  <text x="192" y="104" text-anchor="middle">GÖĞÜS</text>
+                </g>
+                <g class="hud-pin" data-muscle-group="Omuz">
+                  <line x1="376" y1="138" x2="404" y2="104" />
+                  <circle cx="376" cy="138" r="3.5" />
+                  <rect x="394" y="90" width="64" height="22" rx="11" />
+                  <text x="426" y="104" text-anchor="middle">OMUZ</text>
+                </g>
+                <g class="hud-pin" data-muscle-group="Bacak" data-leg-side="front">
+                  <line x1="342" y1="336" x2="394" y2="336" />
+                  <circle cx="342" cy="336" r="3.5" />
+                  <rect x="390" y="324" width="68" height="22" rx="11" />
+                  <text x="424" y="338" text-anchor="middle">BACAK</text>
+                </g>
+
+                <!-- Architectural HUD Callout Pins (Back) -->
+                <g class="hud-pin" data-muscle-group="Sırt">
+                  <line x1="726" y1="176" x2="778" y2="112" />
+                  <circle cx="726" cy="176" r="3.5" />
+                  <rect x="774" y="98" width="64" height="22" rx="11" />
+                  <text x="806" y="112" text-anchor="middle">SIRT</text>
+                </g>
+                <g class="hud-pin" data-muscle-group="Triceps">
+                  <line x1="622" y1="198" x2="594" y2="198" />
+                  <circle cx="622" cy="198" r="3.5" />
+                  <rect x="542" y="186" width="66" height="22" rx="11" />
+                  <text x="575" y="200" text-anchor="middle">TRİCEPS</text>
+                </g>
 
                 <!-- FRONT: OMUZ (Deltoids) -->
                 <g class="muscle-zone" data-muscle-group="Omuz">
@@ -1833,7 +1916,7 @@
         <input id="inpNote" type="text" placeholder="Örn: son set zorladı, temiz form" />
       </div>
 
-      <button class="btn btn-primary btn-full" id="btnSaveLog" style="height:52px;font-size:1rem;">Kaydet</button>
+      <button class="btn btn-primary btn-full" id="btnSaveLog" style="height:54px;font-size:1rem;border-radius:999px;letter-spacing:0.06em;text-transform:uppercase;font-weight:900;box-shadow:0 8px 26px rgba(212,255,0,0.28);">SETİ KAYDET</button>
     </div>
   </div>
 
@@ -2402,7 +2485,12 @@
     }
 
     function renderHeader() {
-      document.getElementById("todayDateLabel").textContent = fmtDateTR(todayISO());
+      const titles = { log: "KAYDET", history: "GEÇMİŞ", body: "VÜCUT" };
+      const titleEl = document.getElementById("pageTitle");
+      if (titleEl) titleEl.textContent = titles[currentNav] || "GYM LOG";
+      document.getElementById("todayDateLabel").textContent = currentNav === "log"
+        ? `360° VÜCUT TARAMA • ${fmtDateTR(todayISO())}`
+        : fmtDateTR(todayISO());
     }
 
     function formatSetsShort(log) {
