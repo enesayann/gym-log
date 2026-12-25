@@ -223,26 +223,75 @@
       display: flex;
       flex-direction: column;
       gap: 0;
-      background: rgba(15, 17, 23, 0.94);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 6px 14px;
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+    }
+
+    /* Slide-Up Exercise Drawer (appears only when a muscle or cardio is tapped) */
+    .ex-drawer {
+      background: rgba(13, 15, 21, 0.97);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 24px;
+      padding: 10px 14px 12px;
+      margin-top: -14px;
+      position: relative;
+      z-index: 12;
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      box-shadow: 0 -10px 34px rgba(0, 0, 0, 0.65);
+      animation: drawerSlideUp 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes drawerSlideUp {
+      from { opacity: 0; transform: translateY(34px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .ex-drawer-handle {
+      width: 38px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      margin: 0 auto 10px;
+    }
+    .ex-drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .ex-drawer-title {
+      font-size: 1.15rem;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin: 0;
+    }
+    .ex-drawer-sub {
+      font-size: 0.7rem;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      margin-top: 2px;
+    }
+    .ex-thumb {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      object-fit: cover;
+      flex: 0 0 auto;
+      background: #0d0f14;
+      border: 1px solid rgba(255, 255, 255, 0.1);
     }
 
     .ex-card {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 11px;
       width: 100%;
       text-align: left;
       background: transparent;
       border: none;
       border-bottom: 1px solid rgba(255, 255, 255, 0.07);
       border-radius: 0;
-      padding: 14px 2px;
+      padding: 11px 2px;
       color: var(--text);
       cursor: pointer;
       touch-action: manipulation;
@@ -1226,8 +1275,8 @@
     }
     .body-map-svg {
       width: 100%;
-      max-width: 390px;
-      max-height: 430px;
+      max-width: 420px;
+      max-height: 60vh;
       height: auto;
       display: block;
       margin: 0 auto;
@@ -1394,20 +1443,33 @@
       touch-action: manipulation;
     }
     .sub-zone path {
-      fill: rgba(212, 255, 0, 0.05);
-      stroke: rgba(255, 255, 255, 0.25);
-      stroke-width: 3;
+      fill: var(--sz-fill, rgba(212, 255, 0, 0.24));
+      stroke: var(--sz-stroke, #d4ff00);
+      stroke-width: 3.2;
       stroke-linejoin: round;
-      transition: fill 0.16s ease, stroke 0.16s ease;
+      transition: fill 0.16s ease, stroke 0.16s ease, opacity 0.16s ease;
     }
-    .sub-zone:hover path {
-      fill: rgba(212, 255, 0, 0.28);
-      stroke: rgba(212, 255, 0, 0.85);
+    .sub-zone.dimmed path {
+      opacity: 0.22;
     }
     .sub-zone.active path {
-      fill: rgba(212, 255, 0, 0.46);
-      stroke: #d4ff00;
-      stroke-width: 4.5;
+      fill: var(--sz-fill-active, rgba(212, 255, 0, 0.52));
+      stroke: var(--sz-stroke, #d4ff00);
+      stroke-width: 5;
+      opacity: 1;
+    }
+    .sub-zone.c-volt   { --sz-fill: rgba(212, 255, 0, 0.26);  --sz-fill-active: rgba(212, 255, 0, 0.54);  --sz-stroke: #d4ff00; }
+    .sub-zone.c-cyan   { --sz-fill: rgba(56, 189, 248, 0.26); --sz-fill-active: rgba(56, 189, 248, 0.54); --sz-stroke: #38bdf8; }
+    .sub-zone.c-coral  { --sz-fill: rgba(255, 107, 74, 0.28); --sz-fill-active: rgba(255, 107, 74, 0.56); --sz-stroke: #ff6b4a; }
+    .sub-zone.c-mint   { --sz-fill: rgba(52, 211, 153, 0.26); --sz-fill-active: rgba(52, 211, 153, 0.54); --sz-stroke: #34d399; }
+    .sub-zone.c-amber  { --sz-fill: rgba(245, 158, 11, 0.28); --sz-fill-active: rgba(245, 158, 11, 0.56); --sz-stroke: #f59e0b; }
+    .sub-pill-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      margin-right: 5px;
+      vertical-align: middle;
     }
     .leg-flip-btn {
       border: 1px solid rgba(212, 255, 0, 0.4);
@@ -1830,7 +1892,7 @@
           </div>
         </div>
       </div>
-      <div class="chips" id="groupChips"></div>
+      <div class="chips hidden" id="groupChips"></div>
       <div class="recent-strip hidden" id="recentStrip"></div>
       <div class="today-banner" id="todayBanner"></div>
       <div class="rest-bar" id="restBar">
@@ -1843,7 +1905,17 @@
         </div>
         <div class="rest-progress" id="restProgress"></div>
       </div>
-      <div class="exercise-list" id="exerciseList"></div>
+      <div class="ex-drawer hidden" id="exerciseDrawer">
+        <div class="ex-drawer-handle"></div>
+        <div class="ex-drawer-head">
+          <div>
+            <h2 class="ex-drawer-title" id="drawerTitle">OMUZ</h2>
+            <div class="ex-drawer-sub" id="drawerSub">8 hareket</div>
+          </div>
+          <button type="button" class="body-back-btn" id="btnCloseDrawer">← Tüm Vücut</button>
+        </div>
+        <div class="exercise-list" id="exerciseList"></div>
+      </div>
     </main>
 
     <!-- TAB 2: HISTORY -->
@@ -2811,29 +2883,48 @@
       return `${fmtKg(log.weight)} kg × ${log.sets}×${log.reps}`;
     }
 
-    // Sub-muscle definitions (Alt Bölgeler / Kas Başları)
+    // Sub-muscle definitions with distinct visual colors (Alt Bölgeler / Kas Başları)
     const SUB_MUSCLES = {
       "Omuz": [
-        { id: "on", label: "Ön Omuz" },
-        { id: "orta", label: "Orta Omuz" },
-        { id: "arka", label: "Arka Omuz" }
+        { id: "on", label: "Ön Omuz", cls: "c-volt", hex: "#d4ff00" },
+        { id: "orta", label: "Orta Omuz", cls: "c-cyan", hex: "#38bdf8" },
+        { id: "arka", label: "Arka Omuz", cls: "c-coral", hex: "#ff6b4a" }
       ],
       "Göğüs": [
-        { id: "ust", label: "Üst Göğüs" },
-        { id: "normal", label: "Normal Göğüs" }
+        { id: "ust", label: "Üst Göğüs", cls: "c-volt", hex: "#d4ff00" },
+        { id: "normal", label: "Normal Göğüs", cls: "c-cyan", hex: "#38bdf8" }
       ],
       "Sırt": [
-        { id: "trapez", label: "Üst Sırt / Trapez" },
-        { id: "orta", label: "Orta Sırt" },
-        { id: "kanat", label: "Kanat (Lat)" }
+        { id: "trapez", label: "Üst Sırt / Trapez", cls: "c-volt", hex: "#d4ff00" },
+        { id: "orta", label: "Orta Sırt", cls: "c-cyan", hex: "#38bdf8" },
+        { id: "kanat", label: "Kanat (Lat)", cls: "c-mint", hex: "#34d399" }
       ],
       "Bacak": [
-        { id: "quad", label: "Ön Bacak" },
-        { id: "ic", label: "İç Bacak" },
-        { id: "hamstring", label: "Arka Bacak" },
-        { id: "kalf", label: "Kalf" }
+        { id: "quad", label: "Ön Bacak", cls: "c-volt", hex: "#d4ff00" },
+        { id: "ic", label: "İç Bacak", cls: "c-amber", hex: "#f59e0b" },
+        { id: "hamstring", label: "Arka Bacak", cls: "c-cyan", hex: "#38bdf8" },
+        { id: "kalf", label: "Kalf", cls: "c-coral", hex: "#ff6b4a" }
       ]
     };
+
+    function getExerciseImage(ex) {
+      if (!ex) return "./eq-dumbbell-bench.jpg";
+      const id = ex.id || "";
+      const n = (ex.name || "").toLowerCase();
+      if (id === "kardiyo-1" || n.includes("yürüyüş")) return "./eq-treadmill.svg";
+      if (id === "kardiyo-2" || n.includes("bisiklet")) return "./eq-bike.jpg";
+      if (id === "kardiyo-3" || n.includes("halısaha")) return "./eq-halisaha.jpg";
+      if (n.includes("pec deck")) return "./eq-pec-deck.jpg";
+      if (n.includes("chest press") || n.includes("shoulder press machine")) return "./eq-press-machine.jpg";
+      if (n.includes("smith") || n.includes("barbell") || n.includes("bench press") || n.includes("ez-bar") || n.includes("skull crusher")) return "./eq-smith-barbell.jpg";
+      if (n.includes("lat pulldown") || n.includes("pull-up")) return "./eq-lat-pulldown.jpg";
+      if (n.includes("seated row") || n.includes("seated cable row") || n.includes("t-bar")) return "./eq-seated-row.jpg";
+      if (n.includes("cable") || n.includes("face pull") || n.includes("rope pushdown")) return "./eq-cable.jpg";
+      if (n.includes("leg press")) return "./eq-leg-press.jpg";
+      if (n.includes("leg extension") || n.includes("leg curl") || n.includes("calf") || n.includes("adductor")) return "./eq-leg-machine.jpg";
+      if (n.includes("preacher") || n.includes("dip") || n.includes("crunch") || n.includes("leg raise") || n.includes("plank") || n.includes("russian twist")) return "./eq-arm-abs.jpg";
+      return "./eq-dumbbell-bench.jpg";
+    }
 
     const SUB_MUSCLE_BY_ID = {
       // Omuz
@@ -2924,113 +3015,107 @@
       "Bacak":   { origin: "50% 68%", transform: "scale(1.95)", sideTurn: false }
     };
 
+    function subZoneCls(subId, colorCls) {
+      if (activeSubMuscle === "all") return `sub-zone ${colorCls}`;
+      return activeSubMuscle === subId ? `sub-zone ${colorCls} active` : `sub-zone ${colorCls} dimmed`;
+    }
+
     function renderSubMuscleZoomSvg(group) {
       if (group === "Omuz") {
-        // Real 3-headed shoulder close-up (shoulder-map.jpg, 1000x1000 space)
+        // Real 3-headed shoulder close-up with 3 distinct head colors!
         return `
           <svg class="body-zoom-svg" viewBox="80 180 840 660" role="img" aria-label="3 başlı omuz seçici">
             <image href="./shoulder-map.jpg" x="0" y="0" width="1000" height="1000" />
-            <!-- Ön Omuz (Anterior Delt, left) -->
-            <g class="sub-zone ${activeSubMuscle === "on" ? "active" : ""}" data-sub="on">
+            <!-- Ön Omuz (Volt Lime) -->
+            <g class="${subZoneCls("on", "c-volt")}" data-sub="on">
               <path d="M485,256 C410,270 356,340 342,445 C336,535 375,620 460,672 C474,580 462,430 485,256 Z" />
             </g>
-            <!-- Orta Omuz (Lateral Delt, center) -->
-            <g class="sub-zone ${activeSubMuscle === "orta" ? "active" : ""}" data-sub="orta">
+            <!-- Orta Omuz (Electric Cyan) -->
+            <g class="${subZoneCls("orta", "c-cyan")}" data-sub="orta">
               <path d="M492,256 C555,244 622,262 652,320 C686,410 682,535 636,635 C592,705 552,742 522,742 C486,695 456,570 462,425 C466,340 478,285 492,256 Z" />
             </g>
-            <!-- Arka Omuz (Posterior Delt, right) -->
-            <g class="sub-zone ${activeSubMuscle === "arka" ? "active" : ""}" data-sub="arka">
+            <!-- Arka Omuz (Hot Coral) -->
+            <g class="${subZoneCls("arka", "c-coral")}" data-sub="arka">
               <path d="M652,292 C722,310 778,375 786,460 C792,555 740,638 648,682 C674,580 688,430 652,292 Z" />
             </g>
-            <text x="395" y="818" fill="#cbd5e1" font-size="34" font-weight="800" text-anchor="middle">ÖN</text>
-            <text x="562" y="818" fill="#cbd5e1" font-size="34" font-weight="800" text-anchor="middle">ORTA</text>
-            <text x="735" y="818" fill="#cbd5e1" font-size="34" font-weight="800" text-anchor="middle">ARKA</text>
+            <text x="395" y="818" fill="#d4ff00" font-size="34" font-weight="800" text-anchor="middle">ÖN</text>
+            <text x="562" y="818" fill="#38bdf8" font-size="34" font-weight="800" text-anchor="middle">ORTA</text>
+            <text x="735" y="818" fill="#ff6b4a" font-size="34" font-weight="800" text-anchor="middle">ARKA</text>
           </svg>
         `;
       }
       if (group === "Göğüs") {
-        // Real chest close-up (chest-map.jpg, 1000x1000 space)
+        // Real chest close-up with 2 distinct colors (Volt Lime + Cyan)
         return `
           <svg class="body-zoom-svg" viewBox="40 180 920 640" role="img" aria-label="Üst ve Normal Göğüs seçici">
             <image href="./chest-map.jpg" x="0" y="0" width="1000" height="1000" />
-            <!-- Üst Göğüs (Clavicular Head) -->
-            <g class="sub-zone ${activeSubMuscle === "ust" ? "active" : ""}" data-sub="ust">
+            <g class="${subZoneCls("ust", "c-volt")}" data-sub="ust">
               <path d="M98,520 C138,432 192,348 244,312 C310,308 380,322 426,352 C355,392 242,456 98,520 Z" />
               <path d="M902,520 C862,432 808,348 756,312 C690,308 620,322 574,352 C645,392 758,456 902,520 Z" />
             </g>
-            <!-- Normal / Orta-Alt Göğüs (Sternal Head) -->
-            <g class="sub-zone ${activeSubMuscle === "normal" ? "active" : ""}" data-sub="normal">
+            <g class="${subZoneCls("normal", "c-cyan")}" data-sub="normal">
               <path d="M98,526 C242,462 355,398 428,358 C468,366 486,400 488,472 L488,582 C484,655 435,695 335,704 C225,708 165,652 98,526 Z" />
               <path d="M902,526 C758,462 645,398 572,358 C532,366 514,400 512,472 L512,582 C516,655 565,695 665,704 C775,708 835,652 902,526 Z" />
             </g>
-            <text x="500" y="255" fill="#cbd5e1" font-size="34" font-weight="800" text-anchor="middle">ÜST GÖĞÜS</text>
-            <text x="500" y="795" fill="#cbd5e1" font-size="34" font-weight="800" text-anchor="middle">NORMAL GÖĞÜS</text>
+            <text x="500" y="255" fill="#d4ff00" font-size="34" font-weight="800" text-anchor="middle">ÜST GÖĞÜS</text>
+            <text x="500" y="795" fill="#38bdf8" font-size="34" font-weight="800" text-anchor="middle">NORMAL GÖĞÜS</text>
           </svg>
         `;
       }
       if (group === "Sırt") {
-        // Real back close-up (back-map.jpg, 1000x1000 space)
+        // Real back close-up with 3 distinct colors (Volt Lime, Cyan, Mint)
         return `
           <svg class="body-zoom-svg" viewBox="80 80 840 820" role="img" aria-label="Üst Sırt, Orta Sırt ve Kanat seçici">
             <image href="./back-map.jpg" x="0" y="0" width="1000" height="1000" />
-            <!-- Üst Sırt / Trapez -->
-            <g class="sub-zone ${activeSubMuscle === "trapez" ? "active" : ""}" data-sub="trapez">
+            <g class="${subZoneCls("trapez", "c-volt")}" data-sub="trapez">
               <path d="M405,125 L595,125 L752,240 L638,312 L500,360 L362,312 L248,240 Z" />
             </g>
-            <!-- Orta Sırt (Rhomboids / Mid Back) -->
-            <g class="sub-zone ${activeSubMuscle === "orta" ? "active" : ""}" data-sub="orta">
+            <g class="${subZoneCls("orta", "c-cyan")}" data-sub="orta">
               <path d="M355,315 L500,360 L645,315 L605,495 L500,630 L395,495 Z" />
             </g>
-            <!-- Kanat (Lats) -->
-            <g class="sub-zone ${activeSubMuscle === "kanat" ? "active" : ""}" data-sub="kanat">
+            <g class="${subZoneCls("kanat", "c-mint")}" data-sub="kanat">
               <path d="M214,442 L392,482 L462,615 L370,758 L272,682 C238,600 218,515 214,442 Z" />
               <path d="M786,442 L608,482 L538,615 L630,758 L728,682 C762,600 782,515 786,442 Z" />
             </g>
-            <text x="500" y="218" fill="#cbd5e1" font-size="34" font-weight="800" text-anchor="middle">TRAPEZ</text>
-            <text x="500" y="485" fill="#cbd5e1" font-size="32" font-weight="800" text-anchor="middle">ORTA SIRT</text>
-            <text x="295" y="612" fill="#cbd5e1" font-size="32" font-weight="800" text-anchor="middle">KANAT</text>
-            <text x="705" y="612" fill="#cbd5e1" font-size="32" font-weight="800" text-anchor="middle">KANAT</text>
+            <text x="500" y="218" fill="#d4ff00" font-size="34" font-weight="800" text-anchor="middle">TRAPEZ</text>
+            <text x="500" y="485" fill="#38bdf8" font-size="32" font-weight="800" text-anchor="middle">ORTA SIRT</text>
+            <text x="295" y="612" fill="#34d399" font-size="32" font-weight="800" text-anchor="middle">KANAT</text>
+            <text x="705" y="612" fill="#34d399" font-size="32" font-weight="800" text-anchor="middle">KANAT</text>
           </svg>
         `;
       }
       if (group === "Bacak") {
         if (legViewSide === "back") {
-          // Real back legs close-up (legs-back-map.jpg, 1000x1000 space)
           return `
             <svg class="body-zoom-svg" viewBox="140 220 720 740" role="img" aria-label="Arka Bacak ve Kalf seçici">
               <image href="./legs-back-map.jpg" x="0" y="0" width="1000" height="1000" />
-              <!-- Arka Bacak (Hamstrings) -->
-              <g class="sub-zone ${activeSubMuscle === "hamstring" ? "active" : ""}" data-sub="hamstring">
+              <g class="${subZoneCls("hamstring", "c-cyan")}" data-sub="hamstring">
                 <path d="M286,320 C355,305 435,305 485,328 L462,598 L314,598 C286,515 276,410 286,320 Z" />
                 <path d="M714,320 C645,305 565,305 515,328 L538,598 L686,598 C714,515 724,410 714,320 Z" />
               </g>
-              <!-- Kalf (Calves) -->
-              <g class="sub-zone ${activeSubMuscle === "kalf" ? "active" : ""}" data-sub="kalf">
+              <g class="${subZoneCls("kalf", "c-coral")}" data-sub="kalf">
                 <path d="M312,616 L408,616 L430,750 C425,845 395,910 342,918 C295,910 272,835 276,745 Z" />
                 <path d="M688,616 L592,616 L570,750 C575,845 605,910 658,918 C705,910 728,835 724,745 Z" />
               </g>
-              <text x="500" y="475" fill="#cbd5e1" font-size="34" font-weight="800" text-anchor="middle">ARKA BACAK</text>
-              <text x="500" y="790" fill="#cbd5e1" font-size="34" font-weight="800" text-anchor="middle">KALF</text>
+              <text x="500" y="475" fill="#38bdf8" font-size="34" font-weight="800" text-anchor="middle">ARKA BACAK</text>
+              <text x="500" y="790" fill="#ff6b4a" font-size="34" font-weight="800" text-anchor="middle">KALF</text>
             </svg>
           `;
         }
-        // Real front legs close-up (legs-front-map.jpg, 1000x1000 space)
         return `
           <svg class="body-zoom-svg" viewBox="160 80 680 760" role="img" aria-label="Ön Bacak ve İç Bacak seçici">
             <image href="./legs-front-map.jpg" x="0" y="0" width="1000" height="1000" />
-            <!-- Ön Bacak (Quads) -->
-            <g class="sub-zone ${activeSubMuscle === "quad" ? "active" : ""}" data-sub="quad">
+            <g class="${subZoneCls("quad", "c-volt")}" data-sub="quad">
               <path d="M320,170 L398,175 L442,520 L330,520 C295,425 298,285 320,170 Z" />
               <path d="M680,170 L602,175 L558,520 L670,520 C705,425 702,285 680,170 Z" />
             </g>
-            <!-- İç Bacak (Adductors) -->
-            <g class="sub-zone ${activeSubMuscle === "ic" ? "active" : ""}" data-sub="ic">
+            <g class="${subZoneCls("ic", "c-amber")}" data-sub="ic">
               <path d="M402,210 L488,268 L452,508 L412,485 Z" />
               <path d="M598,210 L512,268 L548,508 L588,485 Z" />
             </g>
-            <text x="278" y="370" fill="#cbd5e1" font-size="32" font-weight="800" text-anchor="middle">ÖN</text>
-            <text x="722" y="370" fill="#cbd5e1" font-size="32" font-weight="800" text-anchor="middle">ÖN</text>
-            <text x="500" y="395" fill="#cbd5e1" font-size="32" font-weight="800" text-anchor="middle">İÇ</text>
+            <text x="278" y="370" fill="#d4ff00" font-size="32" font-weight="800" text-anchor="middle">ÖN</text>
+            <text x="722" y="370" fill="#d4ff00" font-size="32" font-weight="800" text-anchor="middle">ÖN</text>
+            <text x="500" y="395" fill="#f59e0b" font-size="32" font-weight="800" text-anchor="middle">İÇ</text>
           </svg>
         `;
       }
@@ -3139,7 +3224,9 @@
           <div class="sub-pills">
             <button type="button" class="sub-pill ${activeSubMuscle === "all" ? "active" : ""}" data-sub="all">Tümü</button>
             ${subs.map(s => `
-              <button type="button" class="sub-pill ${activeSubMuscle === s.id ? "active" : ""}" data-sub="${esc(s.id)}">${esc(s.label)}</button>
+              <button type="button" class="sub-pill ${activeSubMuscle === s.id ? "active" : ""}" data-sub="${esc(s.id)}" style="${activeSubMuscle === s.id ? `background:${s.hex};border-color:${s.hex};color:#050507;` : `border-color:${s.hex}55;`}">
+                <span class="sub-pill-dot" style="background:${activeSubMuscle === s.id ? "#050507" : s.hex};"></span>${esc(s.label)}
+              </button>
             `).join("")}
           </div>
         ` : "";
@@ -3241,13 +3328,29 @@
         `;
       }
 
+      const drawer = document.getElementById("exerciseDrawer");
+      const showDrawer = Boolean(bodyZoomGroup || activeGroup === "Kardiyo");
+      drawer.classList.toggle("hidden", !showDrawer);
+
       const list = document.getElementById("exerciseList");
+      if (!showDrawer) {
+        list.innerHTML = "";
+        document.getElementById("restBar").classList.toggle("hidden", !restEndAt && !restDone);
+        if (restEndAt || restDone) renderRestBar();
+        return;
+      }
+
       const allGroupItems = state.exercises.filter(e => e.group === activeGroup);
       const items = (SUB_MUSCLES[activeGroup] && activeSubMuscle !== "all")
         ? allGroupItems.filter(e => getExerciseSubMuscle(e) === activeSubMuscle)
         : allGroupItems;
+
+      const subLbl = (activeSubMuscle !== "all") ? getSubMuscleLabel(activeGroup, activeSubMuscle) : "";
+      document.getElementById("drawerTitle").textContent = subLbl ? `${activeGroup} • ${subLbl}` : activeGroup;
+      document.getElementById("drawerSub").textContent = `${items.length} hareket`;
+
       if (!items.length) {
-        list.innerHTML = `<div class="empty">Bu bölgede hareket yok. <strong>Hareketler</strong> sekmesinden ekleyebilirsin.</div>`;
+        list.innerHTML = `<div class="empty">Bu bölgede hareket yok.</div>`;
         return;
       }
 
@@ -3259,11 +3362,13 @@
         const isTodayPr = todayLogs.some(l => prIds.has(l.id));
         const subId = getExerciseSubMuscle(ex);
         const subLabel = subId ? getSubMuscleLabel(ex.group, subId) : "";
+        const imgSrc = getExerciseImage(ex);
         const lastText = last
           ? `Son: <strong>${esc(formatSetsShort(last))}</strong> &bull; ${relativeDay(last.date)}`
           : "Henüz kayıt yok";
         return `
           <button class="ex-card ${doneToday ? "done-today" : ""}" data-open-ex="${esc(ex.id)}">
+            <img class="ex-thumb" src="${imgSrc}" alt="${esc(ex.name)}" loading="lazy" />
             <div class="ex-info">
               <div class="ex-name">${esc(ex.name)}${subLabel ? `<span class="ex-sub-tag">${esc(subLabel)}</span>` : ""}${isTodayPr ? `<span class="pr-tag">PR</span>` : ""}</div>
               <div class="ex-last">${lastText}</div>
@@ -4164,6 +4269,15 @@
     });
 
     document.getElementById("btnBackToFullBody").addEventListener("click", () => {
+      exitBodyZoom();
+    });
+
+    document.getElementById("btnCloseDrawer").addEventListener("click", () => {
+      if (activeGroup === "Kardiyo") {
+        activeGroup = "Omuz";
+        state.lastGroup = activeGroup;
+        saveState();
+      }
       exitBodyZoom();
     });
 

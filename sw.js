@@ -1,4 +1,4 @@
-const CACHE_NAME = "gym-log-cache-v12";
+const CACHE_NAME = "gym-log-cache-v13";
 const ASSETS = [
   "./",
   "./index.html",
@@ -12,6 +12,19 @@ const ASSETS = [
   "./biceps-map.jpg",
   "./triceps-map.jpg",
   "./abs-map.jpg",
+  "./eq-press-machine.jpg",
+  "./eq-pec-deck.jpg",
+  "./eq-lat-pulldown.jpg",
+  "./eq-cable.jpg",
+  "./eq-leg-press.jpg",
+  "./eq-dumbbell-bench.jpg",
+  "./eq-smith-barbell.jpg",
+  "./eq-seated-row.jpg",
+  "./eq-leg-machine.jpg",
+  "./eq-arm-abs.jpg",
+  "./eq-bike.jpg",
+  "./eq-halisaha.jpg",
+  "./eq-treadmill.svg",
   "./icon-192.png",
   "./icon-512.png"
 ];
