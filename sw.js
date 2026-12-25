@@ -1,8 +1,17 @@
-const CACHE_NAME = "gym-log-cache-v6";
+const CACHE_NAME = "gym-log-cache-v7";
 const ASSETS = [
   "./",
   "./index.html",
   "./manifest.json",
+  "./body-map.jpg",
+  "./shoulder-map.jpg",
+  "./chest-map.jpg",
+  "./back-map.jpg",
+  "./legs-front-map.jpg",
+  "./legs-back-map.jpg",
+  "./biceps-map.jpg",
+  "./triceps-map.jpg",
+  "./abs-map.jpg",
   "./icon-192.png",
   "./icon-512.png"
 ];
