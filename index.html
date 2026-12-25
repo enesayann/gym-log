@@ -407,7 +407,7 @@
       border-radius: 999px;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 4px;
       z-index: 40;
     }
@@ -1651,31 +1651,6 @@
         </div>
         <div id="bodyHistoryList"></div>
       </div>
-    </main>
-
-    <!-- TAB 4: MANAGE -->
-    <main id="view-manage" class="hidden">
-      <div class="section-card">
-        <h2 class="section-title">Yeni Hareket Ekle</h2>
-        <div class="form-stack">
-          <select id="newExGroup"></select>
-          <input id="newExName" type="text" placeholder="Örn: Leg Press / Squat" />
-          <button class="btn btn-primary" id="btnAddEx">Hareket Ekle</button>
-        </div>
-      </div>
-
-      <div class="section-card">
-        <h2 class="section-title">Yeni Bölge Ekle (ör. Bacak)</h2>
-        <div class="form-stack">
-          <input id="newGroupName" type="text" placeholder="Bölge adı" />
-          <button class="btn" id="btnAddGroup">Bölge Ekle</button>
-        </div>
-      </div>
-
-      <div class="section-card">
-        <h2 class="section-title">Hareket Listen</h2>
-        <div id="manageList"></div>
-      </div>
 
       <div class="section-card">
         <h2 class="section-title">Yedek &amp; Veri</h2>
@@ -1884,13 +1859,6 @@
         <path d="M7 10h10l-1 5-2 7h-4l-2-7-1-5z"/>
       </svg>
       <span>Vücut</span>
-    </button>
-    <button class="nav-btn" data-nav="manage">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/>
-        <line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>
-      </svg>
-      <span>Hareketler</span>
     </button>
   </nav>
 
@@ -3516,18 +3484,17 @@
 
     function render() {
       renderHeader();
+      if (currentNav === "manage") currentNav = "log";
       document.getElementById("view-log").classList.toggle("hidden", currentNav !== "log");
       document.getElementById("view-history").classList.toggle("hidden", currentNav !== "history");
       document.getElementById("view-body").classList.toggle("hidden", currentNav !== "body");
-      document.getElementById("view-manage").classList.toggle("hidden", currentNav !== "manage");
       document.querySelectorAll(".nav-btn").forEach(b => {
         b.classList.toggle("active", b.dataset.nav === currentNav);
       });
 
       if (currentNav === "log") renderLogView();
       else if (currentNav === "history") renderHistoryView();
-      else if (currentNav === "body") renderBodyView();
-      else renderManageView();
+      else renderBodyView();
     }
 
     function setModalMode(mode) {
@@ -4079,54 +4046,6 @@
       saveState();
       renderHistoryView();
       toast("Kayıt silindi");
-    });
-
-    document.getElementById("btnAddEx").addEventListener("click", () => {
-      const group = document.getElementById("newExGroup").value;
-      const name = document.getElementById("newExName").value.trim();
-      if (!name) return toast("Hareket adı yaz");
-      state.exercises.push({ id: uid(), group, name });
-      document.getElementById("newExName").value = "";
-      saveState();
-      renderManageView();
-      toast(`${name} eklendi`);
-    });
-
-    document.getElementById("btnAddGroup").addEventListener("click", () => {
-      const name = document.getElementById("newGroupName").value.trim();
-      if (!name) return toast("Bölge adı yaz");
-      if (state.groups.some(g => g.toLowerCase() === name.toLowerCase())) {
-        return toast("Bu bölge zaten var");
-      }
-      state.groups.push(name);
-      document.getElementById("newGroupName").value = "";
-      saveState();
-      renderManageView();
-      toast(`${name} bölgesi eklendi`);
-    });
-
-    document.getElementById("manageList").addEventListener("click", e => {
-      const exBtn = e.target.closest("[data-del-ex]");
-      if (exBtn) {
-        const ex = state.exercises.find(x => x.id === exBtn.dataset.delEx);
-        if (!ex || !confirm(`"${ex.name}" listeden silinsin mi? (Eski kayıtların silinmez.)`)) return;
-        state.exercises = state.exercises.filter(x => x.id !== ex.id);
-        saveState();
-        renderManageView();
-        toast("Hareket silindi");
-        return;
-      }
-      const gBtn = e.target.closest("[data-del-group]");
-      if (gBtn) {
-        const g = gBtn.dataset.delGroup;
-        if (!confirm(`"${g}" bölgesi ve içindeki hareketler listeden silinsin mi? (Eski kayıtların kalır.)`)) return;
-        state.groups = state.groups.filter(x => x !== g);
-        state.exercises = state.exercises.filter(x => x.group !== g);
-        if (!state.groups.includes(activeGroup)) activeGroup = state.groups[0];
-        saveState();
-        renderManageView();
-        toast("Bölge silindi");
-      }
     });
 
     document.getElementById("btnExportJson").addEventListener("click", () => {
