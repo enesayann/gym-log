@@ -774,6 +774,66 @@
       padding: 0 12px;
     }
 
+    /* Progressive Overload + e1RM Banner */
+    .overload-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(212, 255, 0, 0.08);
+      border: 1px solid rgba(212, 255, 0, 0.3);
+      border-radius: 13px;
+      padding: 9px 11px;
+      margin-bottom: 12px;
+      font-size: 0.78rem;
+      color: #e2e8f0;
+    }
+    .overload-banner strong { color: var(--accent); }
+    .overload-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .overload-e1rm {
+      font-size: 0.68rem;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .overload-apply {
+      flex: 0 0 auto;
+      border: none;
+      background: var(--accent);
+      color: #050507;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.74rem;
+      font-weight: 900;
+      cursor: pointer;
+      touch-action: manipulation;
+      white-space: nowrap;
+    }
+    .wa-target-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+    .wa-target-select {
+      width: auto !important;
+      height: 30px;
+      padding: 2px 10px !important;
+      font-size: 0.76rem !important;
+      font-weight: 800;
+      border-radius: 999px !important;
+      background: #0b0d12 !important;
+      color: var(--accent) !important;
+      border-color: rgba(212, 255, 0, 0.35) !important;
+    }
+
     .mode-switch {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -1798,6 +1858,16 @@
             <button type="button" class="wa-tab" data-wa-period="last">Geçen Hafta</button>
           </div>
         </div>
+        <div class="wa-target-bar">
+          <span>Kişisel haftalık hedef (Tahmini Etkili Set)</span>
+          <select id="waTargetSelect" class="wa-target-select">
+            <option value="6">6 set</option>
+            <option value="8">8 set</option>
+            <option value="10">10 set</option>
+            <option value="12">12 set</option>
+            <option value="14">14 set</option>
+          </select>
+        </div>
         <div id="weeklyAnalysisBody"></div>
       </div>
       <div class="section-card">
@@ -1922,6 +1992,8 @@
         </div>
         <button class="btn-icon" id="btnCloseModal" aria-label="Kapat">&times;</button>
       </div>
+
+      <div class="overload-banner hidden" id="overloadBanner"></div>
 
       <div class="mode-switch">
         <button type="button" class="mode-btn active" data-mode="simple">Aynı Setler</button>
@@ -2224,6 +2296,7 @@
     let draftEffort = 7;
     let draftWarmup = false;
     let draftRir = "";
+    let currentOverloadSuggestion = null;
     let weeklyAnalysisPeriod = "this";
     let sessionTicker = null;
     let wakeLockSentinel = null;
@@ -2517,6 +2590,7 @@
           bodyMapCollapsed: Boolean(parsed.bodyMapCollapsed),
           autoRest: parsed.autoRest !== false,
           defaultRestSec: Number(parsed.defaultRestSec) || 90,
+          weeklyTargetSets: Number(parsed.weeklyTargetSets) || 8,
           lastBackupAt: Number(parsed.lastBackupAt) || null,
           migratedCardioV1: Boolean(parsed.migratedCardioV1),
           migratedExercisesV2: Boolean(parsed.migratedExercisesV2),
@@ -2688,7 +2762,7 @@
       }
       el.classList.add("show");
       clearTimeout(toast._t);
-      toast._t = setTimeout(() => el.classList.remove("show"), undoFn ? 5000 : 1900);
+      toast._t = setTimeout(() => el.classList.remove("show"), undoFn ? 8000 : 1900);
     }
 
     function getLastLog(exId) {
@@ -3371,10 +3445,22 @@
         return;
       }
 
+      const targetSel = document.getElementById("waTargetSelect");
+      const targetSets = Number(state.weeklyTargetSets) || 8;
+      if (targetSel) targetSel.value = String(targetSets);
+
+      // Compute last trained date per muscle group (non-warmup) for honest recency
+      const lastDateByGroup = {};
+      for (const l of state.logs) {
+        if (l.kind === "cardio" || l.warmup || !l.date) continue;
+        if (!lastDateByGroup[l.group] || l.date > lastDateByGroup[l.group]) {
+          lastDateByGroup[l.group] = l.date;
+        }
+      }
+
       const missed = [];
       const low = [];
       const missedSubs = [];
-      const targetSets = 6; // >= 6 effective sets/week = balanced, 1-5.5 = low, 0 = missed
 
       const statusByGroup = {};
       const rowsHtml = Object.keys(directByGroup).map(g => {
@@ -3382,21 +3468,23 @@
         const indirect = indirectByGroup[g] || 0;
         const total = Math.round((direct + indirect) * 10) / 10;
         let cls = "good";
-        let statusText = `${fmtKg(total)} set ✓`;
+        let statusText = `${fmtKg(total)}/${targetSets} ✓`;
         if (total === 0) {
           cls = "none";
-          statusText = "Çalışılmadı";
+          statusText = `0/${targetSets}`;
           missed.push(g);
         } else if (total < targetSets) {
           cls = "low";
-          statusText = `${fmtKg(total)} set (az)`;
-          low.push(`${g} (${fmtKg(total)} set)`);
+          statusText = `${fmtKg(total)}/${targetSets} (az)`;
+          low.push(`${g} (${fmtKg(total)}/${targetSets})`);
         }
         statusByGroup[g] = cls;
-        const pct = Math.min(100, Math.round((total / 10) * 100));
+        const pct = Math.min(100, Math.round((total / targetSets) * 100));
+        const lastIso = lastDateByGroup[g];
+        const recencyText = lastIso ? relativeDay(lastIso) : "Kayıt yok";
         const indNote = indirect > 0
-          ? `<span class="wa-sub-ind">${fmtKg(direct)} + ${fmtKg(indirect)} dolaylı</span>`
-          : "";
+          ? `<span class="wa-sub-ind">${fmtKg(direct)} + ${fmtKg(indirect)} dolaylı • ${esc(recencyText)}</span>`
+          : `<span class="wa-sub-ind">${esc(recencyText)}</span>`;
 
         let subChipsHtml = "";
         if (SUB_MUSCLES[g] && total > 0) {
@@ -3481,7 +3569,7 @@
           <span>${labelPrefix} Kardiyo</span>
           <strong>${cardioSessions > 0 ? `${cardioSessions} seans • ${cardioMin} dk` : "Yapılmadı"}</strong>
         </div>
-        <div class="wa-footnote">Bileşik hareketler yardımcı kaslara <strong>0.5 set</strong> sayılır (ör. Chest/Bench Press → +0.5 Triceps &amp; Omuz, Row/Pulldown → +0.5 Biceps).</div>
+        <div class="wa-footnote">Tahmini Etkili Set: bileşik hareketler yardımcı kaslara yaklaşık <strong>0.5 set</strong> referans alınır (ör. Chest Press → +0.5 Triceps &amp; Ön Omuz, Row → +0.5 Biceps &amp; Arka Omuz). Eksik kasa dokunup direkt hareketlere geçebilirsin.</div>
       `;
     }
 
@@ -3918,6 +4006,36 @@
       });
     }
 
+    function computeOverloadSuggestion(exId) {
+      const workLogs = state.logs.filter(l => l.exerciseId === exId && !l.warmup && l.kind !== "cardio" && (Number(l.weight) || 0) > 0);
+      if (!workLogs.length) return null;
+      const last = workLogs[workLogs.length - 1];
+      const prev = workLogs.length >= 2 ? workLogs[workLogs.length - 2] : null;
+      const w = Number(last.weight) || 0;
+      const r = Number(last.reps) || 10;
+      const e1rm = (w > 0 && r >= 1 && r <= 12) ? Math.round(w * (1 + r / 30)) : null;
+
+      // Check if performance dipped vs previous session -> hold weight, don't force increase
+      const dipped = prev && (w < (Number(prev.weight) || 0) || (w === (Number(prev.weight) || 0) && r < (Number(prev.reps) || 0)));
+      let targetW = w;
+      let targetR = r;
+      let text = "";
+
+      if (dipped) {
+        text = `Ağırlığı koru: <strong>${fmtKg(w)} kg × ${r}</strong> (temiz form)`;
+      } else if ((r >= 12 && last.rir !== "0") || (last.rir === "3+" && r >= 8)) {
+        targetW = Math.round((w + 2.5) * 10) / 10;
+        targetR = Math.max(8, r - 2);
+        text = `Öneri: <strong>${fmtKg(targetW)} kg × ${targetR}</strong> (+2.5 kg)`;
+      } else {
+        targetW = w;
+        targetR = r + 1;
+        text = `Öneri: <strong>${fmtKg(targetW)} kg × ${targetR}</strong> (+1 tekrar)`;
+      }
+
+      return { targetW, targetR, e1rm, text };
+    }
+
     function openLogModal(exId, forceNew = false) {
       const ex = state.exercises.find(e => e.id === exId);
       if (!ex) return;
@@ -3941,6 +4059,8 @@
 
       const modeSwitchEl = document.querySelector(".mode-switch");
       const metaRowEl = document.getElementById("strengthMetaRow");
+      const overloadEl = document.getElementById("overloadBanner");
+      currentOverloadSuggestion = null;
       draftWarmup = Boolean(todayLatest && todayLatest.warmup);
       draftRir = (todayLatest && todayLatest.rir) ? todayLatest.rir : "";
       document.getElementById("btnToggleWarmup").classList.toggle("active", draftWarmup);
@@ -3952,6 +4072,7 @@
         modalMode = "cardio";
         modeSwitchEl.classList.add("hidden");
         metaRowEl.classList.add("hidden");
+        overloadEl.classList.add("hidden");
         document.getElementById("simpleModeFields").classList.add("hidden");
         document.getElementById("perSetModeFields").classList.add("hidden");
         document.getElementById("cardioModeFields").classList.remove("hidden");
@@ -3995,6 +4116,21 @@
         document.getElementById("inpWeight").value = refLog ? fmtKg(refLog.weight) : "";
         document.getElementById("inpSets").value = refLog ? refLog.sets : 3;
         document.getElementById("inpReps").value = refLog ? refLog.reps : 12;
+
+        const sug = !todayLatest ? computeOverloadSuggestion(ex.id) : null;
+        if (sug) {
+          currentOverloadSuggestion = sug;
+          overloadEl.classList.remove("hidden");
+          overloadEl.innerHTML = `
+            <div class="overload-meta">
+              <div>${sug.text}</div>
+              ${sug.e1rm ? `<span class="overload-e1rm">Tahmini e1RM (Epley): ${sug.e1rm} kg</span>` : ""}
+            </div>
+            <button type="button" class="overload-apply" id="btnApplyOverload">Uygula</button>
+          `;
+        } else {
+          overloadEl.classList.add("hidden");
+        }
 
         if (refLog && Array.isArray(refLog.setsDetail) && refLog.setsDetail.length) {
           draftSetRows = refLog.setsDetail.map(s => ({ weight: Number(s.weight) || 0, reps: Number(s.reps) || 1 }));
@@ -4206,6 +4342,24 @@
       if (e.target.closest("#btnQuickBackup")) {
         document.getElementById("btnExportJson").click();
       }
+    });
+
+    document.getElementById("overloadBanner").addEventListener("click", e => {
+      if (!e.target.closest("#btnApplyOverload") || !currentOverloadSuggestion) return;
+      const { targetW, targetR } = currentOverloadSuggestion;
+      document.getElementById("inpWeight").value = fmtKg(targetW);
+      document.getElementById("inpReps").value = targetR;
+      if (modalMode === "per-set" && draftSetRows.length) {
+        draftSetRows = draftSetRows.map(() => ({ weight: targetW, reps: targetR }));
+        renderSetRows();
+      }
+      toast(`Öneri uygulandı: ${fmtKg(targetW)} kg × ${targetR}`);
+    });
+
+    document.getElementById("waTargetSelect").addEventListener("change", e => {
+      state.weeklyTargetSets = Number(e.target.value) || 8;
+      saveState();
+      renderWeeklyAnalysis();
     });
 
     document.getElementById("btnToggleWarmup").addEventListener("click", () => {
@@ -4500,7 +4654,8 @@
       state.lastBackupAt = Date.now();
       saveState();
       renderBackupAlert();
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const payload = { schemaVersion: 2, exportedAt: new Date().toISOString(), ...state };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
