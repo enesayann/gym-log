@@ -601,20 +601,178 @@
       left: 50%;
       bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + 16px);
       transform: translateX(-50%);
-      background: #1e293b;
-      border: 1px solid #334155;
+      background: #181c26;
+      border: 1px solid rgba(255, 255, 255, 0.14);
       color: var(--text);
-      padding: 10px 16px;
+      padding: 10px 14px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 700;
       z-index: 90;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.18s ease;
       white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6);
     }
-    .toast.show { opacity: 1; }
+    .toast.show { opacity: 1; pointer-events: auto; }
+    .toast-undo {
+      border: none;
+      background: var(--accent);
+      color: #050507;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.74rem;
+      font-weight: 900;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    /* Recent Exercises Quick-Strip */
+    .recent-strip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 2px 0 8px;
+      margin-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .recent-strip::-webkit-scrollbar { display: none; }
+    .recent-label {
+      flex: 0 0 auto;
+      font-size: 0.66rem;
+      font-weight: 800;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      padding-right: 2px;
+    }
+    .recent-chip {
+      flex: 0 0 auto;
+      border: 1px solid rgba(212, 255, 0, 0.25);
+      background: rgba(212, 255, 0, 0.07);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+      white-space: nowrap;
+    }
+    .recent-chip:active {
+      background: var(--accent);
+      color: #050507;
+    }
+
+    /* Warmup & RIR Row in Quick-Log Modal */
+    .meta-toggles-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .warmup-btn {
+      border: 1px solid var(--border);
+      background: #0b0d12;
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .warmup-btn.active {
+      background: var(--gold-soft);
+      border-color: rgba(245, 158, 11, 0.55);
+      color: var(--gold);
+    }
+    .rir-group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .rir-lbl {
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+      margin-right: 2px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .rir-btn {
+      border: 1px solid var(--border);
+      background: #0b0d12;
+      color: var(--muted);
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .rir-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #050507;
+    }
+    .warmup-tag {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 6px;
+      font-size: 0.64rem;
+      font-weight: 800;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      vertical-align: middle;
+    }
+    .backup-alert {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--gold-soft);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 0.78rem;
+      color: #fde68a;
+    }
+    .backup-alert button {
+      flex: 0 0 auto;
+      border: none;
+      background: var(--gold);
+      color: #050507;
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 0.74rem;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .wa-row[data-jump-group], .wa-sub-chip[data-jump-group], .hm-zone[data-jump-group] {
+      cursor: pointer;
+    }
+    .zoom-bottom-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      width: 100%;
+      padding: 0 12px;
+    }
 
     .mode-switch {
       display: grid;
@@ -1613,6 +1771,7 @@
         </div>
       </div>
       <div class="chips" id="groupChips"></div>
+      <div class="recent-strip hidden" id="recentStrip"></div>
       <div class="today-banner" id="todayBanner"></div>
       <div class="rest-bar" id="restBar">
         <span class="rest-label" id="restLabel">Dinlenme</span>
@@ -1629,6 +1788,7 @@
 
     <!-- TAB 2: HISTORY -->
     <main id="view-history" class="hidden">
+      <div class="backup-alert hidden" id="backupAlert"></div>
       <div class="streak-bar" id="streakBar"></div>
       <div class="section-card" id="weeklyAnalysisCard">
         <div class="section-title">
@@ -1911,6 +2071,16 @@
         </div>
       </div>
 
+      <div class="meta-toggles-row" id="strengthMetaRow">
+        <button type="button" class="warmup-btn" id="btnToggleWarmup">Isınma Seti</button>
+        <div class="rir-group" id="rirGroup">
+          <span class="rir-lbl">RIR</span>
+          <button type="button" class="rir-btn" data-rir="0">0</button>
+          <button type="button" class="rir-btn" data-rir="1-2">1-2</button>
+          <button type="button" class="rir-btn" data-rir="3+">3+</button>
+        </div>
+      </div>
+
       <div class="stepper-group">
         <div class="stepper-label">Not (isteğe bağlı)</div>
         <input id="inpNote" type="text" placeholder="Örn: son set zorladı, temiz form" />
@@ -2052,8 +2222,43 @@
     let modalMode = "simple";
     let draftSetRows = [];
     let draftEffort = 7;
+    let draftWarmup = false;
+    let draftRir = "";
     let weeklyAnalysisPeriod = "this";
     let sessionTicker = null;
+    let wakeLockSentinel = null;
+
+    async function requestWakeLock() {
+      try {
+        if ("wakeLock" in navigator && !wakeLockSentinel && document.visibilityState === "visible") {
+          wakeLockSentinel = await navigator.wakeLock.request("screen");
+          wakeLockSentinel.addEventListener("release", () => { wakeLockSentinel = null; });
+        }
+      } catch {}
+    }
+
+    function releaseWakeLock() {
+      try {
+        if (wakeLockSentinel) {
+          wakeLockSentinel.release();
+          wakeLockSentinel = null;
+        }
+      } catch {}
+    }
+
+    function syncWakeLock() {
+      if (state.activeSession || restEndAt) requestWakeLock();
+      else releaseWakeLock();
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") syncWakeLock();
+    });
+
+    // Request persistent storage on WebKit/iOS PWA to protect local logs
+    if (navigator.storage && navigator.storage.persist) {
+      navigator.storage.persist().catch(() => {});
+    }
 
     // Rest timer state (uses Date.now() so iPhone screen lock doesn't drift)
     let restEndAt = null;
@@ -2119,10 +2324,12 @@
         bar.className = "rest-bar";
         label.textContent = "Dinlenme";
         timeEl.classList.add("hidden");
+        const autoOn = state.autoRest !== false;
         btns.innerHTML = `
-          <button type="button" class="rest-btn" data-rest="60">60 sn</button>
-          <button type="button" class="rest-btn" data-rest="90">90 sn</button>
-          <button type="button" class="rest-btn" data-rest="120">120 sn</button>
+          <button type="button" class="rest-btn" data-rest="60">60</button>
+          <button type="button" class="rest-btn" data-rest="90">90</button>
+          <button type="button" class="rest-btn" data-rest="120">120</button>
+          <button type="button" class="rest-btn" data-rest-auto="1" style="${autoOn ? "border-color:rgba(212,255,0,0.45);color:var(--accent);" : ""}">Oto:${autoOn ? "Aç" : "Kp"}</button>
         `;
         prog.style.width = "0%";
         return;
@@ -2145,9 +2352,11 @@
       unlockAudio();
       restDone = false;
       restTotalSec = seconds;
+      state.defaultRestSec = seconds;
       restEndAt = Date.now() + seconds * 1000;
       clearInterval(restInterval);
       renderRestBar();
+      syncWakeLock();
       restInterval = setInterval(() => {
         if (!restEndAt) return clearInterval(restInterval);
         if (Date.now() >= restEndAt) {
@@ -2156,6 +2365,7 @@
           restDone = true;
           playRestBeep();
           renderRestBar();
+          syncWakeLock();
           toast("Dinlenme bitti — sıradaki set!");
         } else {
           renderRestBar();
@@ -2168,12 +2378,14 @@
       restEndAt = null;
       restDone = false;
       renderRestBar();
+      syncWakeLock();
     }
 
     function computePrLogIds() {
       const bestByEx = {};
       const prIds = new Set();
       for (const l of state.logs) {
+        if (l.warmup || l.kind === "cardio") continue;
         const w = Number(l.weight) || 0;
         if (w <= 0) continue;
         const prev = bestByEx[l.exerciseId] ?? -1;
@@ -2303,6 +2515,9 @@
           bodyLogs: Array.isArray(parsed.bodyLogs) ? parsed.bodyLogs : [],
           lastGroup: parsed.lastGroup || "Omuz",
           bodyMapCollapsed: Boolean(parsed.bodyMapCollapsed),
+          autoRest: parsed.autoRest !== false,
+          defaultRestSec: Number(parsed.defaultRestSec) || 90,
+          lastBackupAt: Number(parsed.lastBackupAt) || null,
           migratedCardioV1: Boolean(parsed.migratedCardioV1),
           migratedExercisesV2: Boolean(parsed.migratedExercisesV2),
           migratedAbsV3: Boolean(parsed.migratedAbsV3),
@@ -2456,12 +2671,24 @@
         .replace(/"/g, "&quot;");
     }
 
-    function toast(msg) {
+    function toast(msg, undoFn = null) {
       const el = document.getElementById("toast");
-      el.textContent = msg;
+      el.innerHTML = undoFn
+        ? `<span>${esc(msg)}</span><button type="button" class="toast-undo" id="btnToastUndo">Geri Al</button>`
+        : `<span>${esc(msg)}</span>`;
+      if (undoFn) {
+        const undoBtn = document.getElementById("btnToastUndo");
+        if (undoBtn) {
+          undoBtn.onclick = () => {
+            el.classList.remove("show");
+            clearTimeout(toast._t);
+            undoFn();
+          };
+        }
+      }
       el.classList.add("show");
       clearTimeout(toast._t);
-      toast._t = setTimeout(() => el.classList.remove("show"), 1800);
+      toast._t = setTimeout(() => el.classList.remove("show"), undoFn ? 5000 : 1900);
     }
 
     function getLastLog(exId) {
@@ -2489,7 +2716,7 @@
       const titleEl = document.getElementById("pageTitle");
       if (titleEl) titleEl.textContent = titles[currentNav] || "GYM LOG";
       document.getElementById("todayDateLabel").textContent = currentNav === "log"
-        ? `360° VÜCUT TARAMA • ${fmtDateTR(todayISO())}`
+        ? `ÖN / ARKA ANATOMİ • ${fmtDateTR(todayISO())}`
         : fmtDateTR(todayISO());
     }
 
@@ -2842,7 +3069,14 @@
             `).join("")}
           </div>
         ` : "";
-        zoomLayer.innerHTML = `${renderSubMuscleZoomSvg(bodyZoomGroup)}${legFlipHtml}${pillsHtml}`;
+        zoomLayer.innerHTML = `
+          ${renderSubMuscleZoomSvg(bodyZoomGroup)}
+          <div class="zoom-bottom-bar">
+            <button type="button" class="body-back-btn" data-back-full="1">← Tüm Vücut</button>
+            ${legFlipHtml}
+          </div>
+          ${pillsHtml}
+        `;
         return;
       }
 
@@ -2879,6 +3113,26 @@
       chips.innerHTML = state.groups.map(g => `
         <button class="chip ${g === activeGroup ? "active" : ""}" data-group="${esc(g)}">${esc(g)}</button>
       `).join("");
+
+      // Recent 4 unique exercises quick-shortcut strip (bypasses anatomy for fast gym logging)
+      const recentEl = document.getElementById("recentStrip");
+      const seenEx = new Set();
+      const recentList = [];
+      for (let i = state.logs.length - 1; i >= 0 && recentList.length < 5; i--) {
+        const l = state.logs[i];
+        if (!seenEx.has(l.exerciseId) && state.exercises.some(e => e.id === l.exerciseId)) {
+          seenEx.add(l.exerciseId);
+          recentList.push({ id: l.exerciseId, name: l.exerciseName });
+        }
+      }
+      if (recentList.length) {
+        recentEl.classList.remove("hidden");
+        recentEl.innerHTML = `<span class="recent-label">Son:</span>` + recentList.map(r =>
+          `<button type="button" class="recent-chip" data-open-ex="${esc(r.id)}">${esc(r.name)}</button>`
+        ).join("");
+      } else {
+        recentEl.classList.add("hidden");
+      }
 
       const banner = document.getElementById("todayBanner");
       if (state.activeSession) {
@@ -3076,7 +3330,7 @@
         if (l.kind === "cardio" || l.group === "Kardiyo") {
           cardioSessions++;
           cardioMin += Number(l.duration) || 0;
-        } else if (l.group === "Karın") {
+        } else if (l.group === "Karın" || l.warmup) {
           continue;
         } else {
           const s = Number(l.sets) || 0;
@@ -3150,13 +3404,13 @@
             const val = subSets[g]?.[sm.id] || 0;
             if (val === 0) missedSubs.push(sm.label);
             const chipCls = val === 0 ? "miss" : "ok";
-            return `<span class="wa-sub-chip ${chipCls}">${esc(sm.label)}: ${fmtKg(val)}</span>`;
+            return `<span class="wa-sub-chip ${chipCls}" data-jump-group="${esc(g)}" data-jump-sub="${esc(sm.id)}">${esc(sm.label)}: ${fmtKg(val)}</span>`;
           }).join("");
           subChipsHtml = `<div class="wa-sub-pills">${chips}</div>`;
         }
 
         return `
-          <div class="wa-row">
+          <div class="wa-row" data-jump-group="${esc(g)}">
             <div class="wa-name">${esc(g)}${indNote}</div>
             <div class="wa-bar-track">
               <div class="wa-bar-fill ${cls}" style="width:${total === 0 ? 0 : Math.max(12, pct)}%;"></div>
@@ -3186,28 +3440,28 @@
         <div class="wa-heatmap-wrap">
           <svg class="wa-heatmap-svg" viewBox="145 14 710 530" role="img" aria-label="Haftalık kas ısı haritası">
             <image href="./body-map.jpg" x="0" y="0" width="1000" height="562.5" opacity="0.88" />
-            <g class="hm-zone ${hmCls("Omuz")}">
+            <g class="hm-zone ${hmCls("Omuz")}" data-jump-group="Omuz">
               <path d="M254,118 C236,120 223,134 221,156 C227,168 238,168 248,156 C255,144 257,128 254,118 Z" />
               <path d="M358,118 C376,120 389,134 391,156 C385,168 374,168 364,156 C357,144 355,128 358,118 Z" />
               <path d="M642,118 C624,120 611,134 609,156 C616,168 628,168 638,156 C645,144 647,128 642,118 Z" />
               <path d="M746,118 C764,120 777,134 779,156 C772,168 760,168 750,156 C743,144 741,128 746,118 Z" />
             </g>
-            <g class="hm-zone ${hmCls("Göğüs")}">
+            <g class="hm-zone ${hmCls("Göğüs")}" data-jump-group="Göğüs">
               <path d="M256,126 C272,122 292,124 304,132 L304,176 C288,184 264,182 254,168 C250,154 251,136 256,126 Z" />
               <path d="M356,126 C340,122 320,124 308,132 L308,176 C324,184 348,182 358,168 C362,154 361,136 356,126 Z" />
             </g>
-            <g class="hm-zone ${hmCls("Biceps")}">
+            <g class="hm-zone ${hmCls("Biceps")}" data-jump-group="Biceps">
               <path d="M222,166 C232,164 244,168 250,178 L236,232 C226,236 216,230 214,218 Z" />
               <path d="M390,166 C380,164 368,168 362,178 L376,232 C386,236 396,230 398,218 Z" />
             </g>
-            <g class="hm-zone ${hmCls("Sırt")}">
+            <g class="hm-zone ${hmCls("Sırt")}" data-jump-group="Sırt">
               <path d="M674,104 L714,104 L748,124 C756,154 752,188 740,224 L728,256 L694,264 L660,256 L648,224 C636,188 632,154 640,124 Z" />
             </g>
-            <g class="hm-zone ${hmCls("Triceps")}">
+            <g class="hm-zone ${hmCls("Triceps")}" data-jump-group="Triceps">
               <path d="M610,166 C620,164 632,168 638,178 L624,232 C614,236 604,230 602,218 Z" />
               <path d="M778,166 C768,164 756,168 750,178 L764,232 C774,236 784,230 786,218 Z" />
             </g>
-            <g class="hm-zone ${hmCls("Bacak")}">
+            <g class="hm-zone ${hmCls("Bacak")}" data-jump-group="Bacak">
               <path d="M262,262 L302,286 L290,392 L256,386 C250,348 252,298 262,262 Z" />
               <path d="M350,262 L310,286 L322,392 L356,386 C362,348 360,298 350,262 Z" />
               <path d="M642,296 L690,300 L678,392 L644,388 C636,356 636,324 642,296 Z" />
@@ -3231,7 +3485,23 @@
       `;
     }
 
+    function renderBackupAlert() {
+      const el = document.getElementById("backupAlert");
+      if (!el) return;
+      const daysSince = state.lastBackupAt ? (Date.now() - state.lastBackupAt) / 86400000 : 999;
+      if (state.logs.length >= 5 && daysSince >= 14) {
+        el.classList.remove("hidden");
+        el.innerHTML = `
+          <span>${state.lastBackupAt ? `Son yedeğinin üstünden ${Math.floor(daysSince)} gün geçti.` : "Verilerini korumak için JSON yedek al."}</span>
+          <button type="button" id="btnQuickBackup">Yedek Al</button>
+        `;
+      } else {
+        el.classList.add("hidden");
+      }
+    }
+
     function renderHistoryView() {
+      renderBackupAlert();
       const { weekDays, monthDays } = getWeekAndMonthCounts();
       document.getElementById("streakBar").innerHTML = `
         <div class="streak-pill"><span>Bu hafta</span><strong>${weekDays} antrenman</strong></div>
@@ -3391,11 +3661,12 @@
         ? l.setsDetail.map(s => `${fmtKg(s.weight)}×${s.reps}`).join(" · ")
         : `${l.sets} set × ${l.reps} tekrar`;
       const isPr = prIds.has(l.id);
+      const rirBadge = l.rir ? ` &bull; RIR ${esc(l.rir)}` : "";
       return `
         <div class="log-row">
           <div class="log-main">
-            <div class="log-name">${esc(l.exerciseName)}${isPr ? `<span class="pr-tag">PR</span>` : ""}</div>
-            <div class="log-meta">${esc(l.group)}${l.time ? ` &bull; ${esc(l.time)}` : ""}${l.note ? ` &bull; ${esc(l.note)}` : ""}</div>
+            <div class="log-name">${esc(l.exerciseName)}${l.warmup ? `<span class="warmup-tag">ISINMA</span>` : ""}${isPr ? `<span class="pr-tag">PR</span>` : ""}</div>
+            <div class="log-meta">${esc(l.group)}${rirBadge}${l.time ? ` &bull; ${esc(l.time)}` : ""}${l.note ? ` &bull; ${esc(l.note)}` : ""}</div>
           </div>
           <div class="log-stats">
             <strong>${hasDetail ? `Max ${fmtKg(l.weight)} kg` : `${fmtKg(l.weight)} kg`}</strong>
@@ -3669,9 +3940,18 @@
       document.getElementById("inpNote").value = todayLatest ? (todayLatest.note || "") : "";
 
       const modeSwitchEl = document.querySelector(".mode-switch");
+      const metaRowEl = document.getElementById("strengthMetaRow");
+      draftWarmup = Boolean(todayLatest && todayLatest.warmup);
+      draftRir = (todayLatest && todayLatest.rir) ? todayLatest.rir : "";
+      document.getElementById("btnToggleWarmup").classList.toggle("active", draftWarmup);
+      document.querySelectorAll("#rirGroup .rir-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.rir === draftRir);
+      });
+
       if (cardioType) {
         modalMode = "cardio";
         modeSwitchEl.classList.add("hidden");
+        metaRowEl.classList.add("hidden");
         document.getElementById("simpleModeFields").classList.add("hidden");
         document.getElementById("perSetModeFields").classList.add("hidden");
         document.getElementById("cardioModeFields").classList.remove("hidden");
@@ -3710,6 +3990,7 @@
         }
       } else {
         modeSwitchEl.classList.remove("hidden");
+        metaRowEl.classList.remove("hidden");
         document.getElementById("cardioModeFields").classList.add("hidden");
         document.getElementById("inpWeight").value = refLog ? fmtKg(refLog.weight) : "";
         document.getElementById("inpSets").value = refLog ? refLog.sets : 3;
@@ -3848,6 +4129,10 @@
     });
 
     document.getElementById("bodyZoomLayer").addEventListener("click", e => {
+      if (e.target.closest("[data-back-full]")) {
+        exitBodyZoom();
+        return;
+      }
       const flipBtn = e.target.closest("[data-flip-leg]");
       if (flipBtn) {
         legViewSide = legViewSide === "front" ? "back" : "front";
@@ -3890,6 +4175,53 @@
       if (e.target.closest("#btnFinishSession")) return finishWorkoutSession();
     });
 
+    document.getElementById("recentStrip").addEventListener("click", e => {
+      const btn = e.target.closest("[data-open-ex]");
+      if (!btn) return;
+      openLogModal(btn.dataset.openEx);
+    });
+
+    document.getElementById("weeklyAnalysisBody").addEventListener("click", e => {
+      const subTarget = e.target.closest("[data-jump-sub]");
+      const grpTarget = subTarget || e.target.closest("[data-jump-group]");
+      if (!grpTarget) return;
+      const g = grpTarget.dataset.jumpGroup;
+      const sub = subTarget ? subTarget.dataset.jumpSub : "all";
+      if (!state.groups.includes(g)) return;
+      activeGroup = g;
+      activeSubMuscle = sub || "all";
+      if (g === "Bacak") {
+        legViewSide = (activeSubMuscle === "hamstring" || activeSubMuscle === "kalf") ? "back" : "front";
+      }
+      state.lastGroup = activeGroup;
+      bodyZoomGroup = BODY_ZOOM_FOCUS[g] ? g : null;
+      currentNav = "log";
+      saveState();
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      toast(`${g}${sub && sub !== "all" ? ` • ${getSubMuscleLabel(g, sub)}` : ""} açıldı`);
+    });
+
+    document.getElementById("backupAlert").addEventListener("click", e => {
+      if (e.target.closest("#btnQuickBackup")) {
+        document.getElementById("btnExportJson").click();
+      }
+    });
+
+    document.getElementById("btnToggleWarmup").addEventListener("click", () => {
+      draftWarmup = !draftWarmup;
+      document.getElementById("btnToggleWarmup").classList.toggle("active", draftWarmup);
+    });
+
+    document.getElementById("rirGroup").addEventListener("click", e => {
+      const btn = e.target.closest("[data-rir]");
+      if (!btn) return;
+      draftRir = draftRir === btn.dataset.rir ? "" : btn.dataset.rir;
+      document.querySelectorAll("#rirGroup .rir-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.rir === draftRir);
+      });
+    });
+
     document.getElementById("exerciseList").addEventListener("click", e => {
       const btn = e.target.closest("[data-open-ex]");
       if (!btn) return;
@@ -3907,6 +4239,14 @@
     });
 
     document.getElementById("restBar").addEventListener("click", e => {
+      const autoBtn = e.target.closest("[data-rest-auto]");
+      if (autoBtn) {
+        state.autoRest = state.autoRest === false ? true : false;
+        saveState();
+        renderRestBar();
+        toast(state.autoRest ? "Otomatik dinlenme sayacı açık" : "Otomatik dinlenme sayacı kapalı");
+        return;
+      }
       const startBtn = e.target.closest("[data-rest]");
       if (startBtn) return startRestTimer(Number(startBtn.dataset.rest));
       const addBtn = e.target.closest("[data-rest-add]");
@@ -4077,6 +4417,7 @@
       }
       const isNewPr = prevBest > 0 && weight > prevBest;
 
+      let savedNewId = null;
       if (editingLogId) {
         const target = state.logs.find(l => l.id === editingLogId);
         if (target) {
@@ -4085,10 +4426,12 @@
           target.sets = sets;
           target.reps = reps;
           target.note = note;
+          if (draftWarmup) target.warmup = true; else delete target.warmup;
+          if (draftRir) target.rir = draftRir; else delete target.rir;
           if (setsDetail) target.setsDetail = setsDetail;
           else delete target.setsDetail;
         }
-        msg = isNewPr ? `Güncellendi — Yeni PR! ${fmtKg(weight)} kg` : "Kayıt güncellendi ✓";
+        msg = (!draftWarmup && isNewPr) ? `Güncellendi — Yeni PR! ${fmtKg(weight)} kg` : "Kayıt güncellendi ✓";
       } else {
         const ses = startWorkoutSession(true);
         const entry = {
@@ -4104,15 +4447,32 @@
           reps,
           note
         };
+        if (draftWarmup) entry.warmup = true;
+        if (draftRir) entry.rir = draftRir;
         if (setsDetail) entry.setsDetail = setsDetail;
         state.logs.push(entry);
-        if (isNewPr) msg = `Yeni PR! ${fmtKg(weight)} kg (önceki: ${fmtKg(prevBest)})`;
+        savedNewId = entry.id;
+        if (draftWarmup) msg = `Isınma kaydedildi (${fmtKg(weight)} kg)`;
+        else if (isNewPr) msg = `Yeni PR! ${fmtKg(weight)} kg (önceki: ${fmtKg(prevBest)})`;
       }
 
       saveState();
       closeLogModal();
       renderLogView();
-      toast(msg);
+      if (!draftWarmup && state.autoRest !== false) {
+        startRestTimer(state.defaultRestSec || 90);
+      }
+      if (savedNewId) {
+        const undoId = savedNewId;
+        toast(msg, () => {
+          state.logs = state.logs.filter(l => l.id !== undoId);
+          saveState();
+          renderLogView();
+          toast("Kayıt geri alındı");
+        });
+      } else {
+        toast(msg);
+      }
     });
 
     document.getElementById("waTabs").addEventListener("click", e => {
@@ -4137,6 +4497,9 @@
     });
 
     document.getElementById("btnExportJson").addEventListener("click", () => {
+      state.lastBackupAt = Date.now();
+      saveState();
+      renderBackupAlert();
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
@@ -4144,6 +4507,7 @@
       a.download = `gym-log-yedek-${todayISO()}.json`;
       a.click();
       URL.revokeObjectURL(url);
+      toast("JSON yedeği indirildi ✓");
     });
 
     document.getElementById("btnImportJson").addEventListener("click", () => {
